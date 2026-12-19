@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Undangan Pernikahan Icha &amp; Aufa </title>
+  <title>Undangan Pernikahan — Icha &amp; Aufa | Sabtu, 8 Mei 2027</title>
   <meta name="description" content="Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam pernikahan Laily Saala Putri (Icha) & Muhammad Inamul Aufa (Aufa) — Sabtu, 8 Mei 2027." />
   <meta property="og:title" content="Undangan Pernikahan — Icha & Aufa" />
   <meta property="og:description" content="Laily Saala Putri & Muhammad Inamul Aufa • Sabtu, 8 Mei 2027" />
@@ -16,32 +16,34 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ivory: '#FAF8F2',
-            cream: '#FDFBF7',
-            blush: '#F8CFD4',
-            'blush-deep': '#F2B6BE',
-            skywash: '#CFE0EE',
-            'skywash-deep': '#A4C2DC',
-            sage: '#D6E6E0',
-            rosegold: '#B6867C',
-            'rosegold-dark': '#9E6860',
-            'rosegold-light': '#D2A699',
-            ink: '#5E504B',
-            'ink-muted': '#7D6E68',
-          },
-          fontFamily: {
-            script: ['"Great Vibes"', 'cursive'],
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
-            arabic: ['"Amiri"', 'serif'],
-          },
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ivory: '#FAF8F2',
+              cream: '#FDFBF7',
+              blush: '#F8CFD4',
+              'blush-deep': '#F2B6BE',
+              skywash: '#CFE0EE',
+              'skywash-deep': '#A4C2DC',
+              sage: '#D6E6E0',
+              rosegold: '#B6867C',
+              'rosegold-dark': '#9E6860',
+              'rosegold-light': '#D2A699',
+              ink: '#5E504B',
+              'ink-muted': '#7D6E68',
+            },
+            fontFamily: {
+              script: ['"Great Vibes"', 'cursive'],
+              serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+              sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
+              arabic: ['"Amiri"', 'serif'],
+            },
+          }
         }
-      }
-    };
+      };
+    }
   </script>
 
   <style>
@@ -54,7 +56,7 @@
       --ink: #5E504B;
       --ink-muted: #7D6E68;
       --rg-grad: linear-gradient(135deg, #A26D65 0%, #D2A699 48%, #A8766E 100%);
-      --glass-bg: rgba(255, 253, 250, 0.84);
+      --glass-bg: rgba(255, 253, 250, 0.85);
       --shadow-soft: 0 12px 32px -12px rgba(158, 104, 96, 0.16), 0 4px 12px -4px rgba(94, 80, 75, 0.06);
     }
 
@@ -68,8 +70,14 @@
       padding: 0;
       background-color: #EFEAE2;
       color: var(--ink);
-      font-family: 'Montserrat', system-ui, sans-serif;
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
+    }
+
+    body.cover-locked,
+    html.cover-locked {
+      overflow: hidden !important;
+      height: 100%;
     }
 
     /* Ambient desktop watercolor backdrop with slow breath */
@@ -99,6 +107,7 @@
       z-index: 1;
       width: 100%;
       max-width: 460px;
+      min-height: 100vh;
       min-height: 100dvh;
       margin: 0 auto;
       background-color: var(--ivory);
@@ -106,19 +115,52 @@
       overflow: hidden;
     }
 
-    /* Fine cold-pressed paper grain overlay */
+    /* Soft CSS Paper Texture (no SVG filter bugs on Safari) */
     .paper-grain {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
       pointer-events: none;
       z-index: 2;
-      opacity: 0.25;
-      mix-blend-mode: multiply;
+      opacity: 0.18;
+      background-image:
+        radial-gradient(rgba(158, 104, 96, 0.08) 0.7px, transparent 0.7px),
+        radial-gradient(rgba(94, 80, 75, 0.06) 0.7px, transparent 0.7px);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
     }
 
-    /* Top Scroll Progress Hairline (kept inside 460px frame) */
+    /* Smooth Pure-CSS Watercolor Clouds (ZERO Safari SVG clipping seams!) */
+    .wc-blob {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(28px);
+      -webkit-filter: blur(28px);
+      will-change: transform;
+    }
+    .wc-blob-drift-a {
+      animation: wcDriftA 12s ease-in-out infinite alternate;
+    }
+    .wc-blob-drift-b {
+      animation: wcDriftB 15s ease-in-out infinite alternate;
+    }
+    .wc-blob-drift-c {
+      animation: wcDriftC 17s ease-in-out infinite alternate;
+    }
+    @keyframes wcDriftA {
+      0% { transform: translate3d(-12px, -6px, 0) scale(1); }
+      100% { transform: translate3d(16px, 12px, 0) scale(1.08); }
+    }
+    @keyframes wcDriftB {
+      0% { transform: translate3d(14px, -8px, 0) scale(1.05); }
+      100% { transform: translate3d(-14px, 10px, 0) scale(0.95); }
+    }
+    @keyframes wcDriftC {
+      0% { transform: translate3d(0px, 8px, 0) scale(0.96); }
+      100% { transform: translate3d(12px, -10px, 0) scale(1.07); }
+    }
+
+    /* Top Scroll Progress Hairline */
     .scroll-progress-wrap {
       position: fixed;
       top: 0;
@@ -129,7 +171,7 @@
       height: 3px;
       z-index: 45;
       pointer-events: none;
-      background: rgba(196, 155, 144, 0.15);
+      background: rgba(196, 155, 144, 0.16);
     }
     .scroll-progress-bar {
       height: 100%;
@@ -138,7 +180,7 @@
       transition: width 0.08s linear;
     }
 
-    /* Persistent Falling Petals & Sparkles Layer (inside 460px frame) */
+    /* Persistent Falling Petals & Sparkles Layer */
     #ambientLayer {
       position: fixed;
       top: 0;
@@ -146,6 +188,7 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 460px;
+      height: 100vh;
       height: 100dvh;
       z-index: 3;
       pointer-events: none;
@@ -159,8 +202,9 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: rgShimmer 6.5s ease-in-out infinite;
-      padding: 0.06em 0.14em;
+      -webkit-text-fill-color: transparent;
+      animation: rgShimmer 6s ease-in-out infinite;
+      padding: 0.08em 0.18em;
       display: inline-block;
     }
     h1.text-rosegold-grad,
@@ -179,8 +223,8 @@
       overflow: hidden;
       background: var(--rg-grad);
       color: #FFFDFB;
-      border: 1px solid rgba(255, 255, 255, 0.42);
-      box-shadow: 0 8px 20px -6px rgba(158, 104, 96, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 8px 20px -6px rgba(158, 104, 96, 0.44);
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, opacity 0.2s ease;
     }
     .btn-rosegold::after {
@@ -190,29 +234,29 @@
       left: -120%;
       width: 65%;
       height: 100%;
-      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
       transform: skewX(-18deg);
-      animation: btnShine 4.8s ease-in-out infinite;
+      animation: btnShine 4.2s ease-in-out infinite;
       pointer-events: none;
     }
     @keyframes btnShine {
-      0%, 62% { left: -120%; }
+      0%, 58% { left: -120%; }
       100% { left: 170%; }
     }
     .btn-rosegold:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 26px -6px rgba(158, 104, 96, 0.52);
+      box-shadow: 0 12px 26px -6px rgba(158, 104, 96, 0.54);
     }
     .btn-rosegold:active {
-      transform: translateY(0) scale(0.97);
+      transform: translateY(0) scale(0.96);
     }
 
     .btn-pulse {
-      animation: softPulse 2.8s ease-in-out infinite;
+      animation: softPulse 2.6s ease-in-out infinite;
     }
     @keyframes softPulse {
-      0%, 100% { box-shadow: 0 8px 20px -6px rgba(158, 104, 96, 0.42), 0 0 0 0 rgba(210, 166, 153, 0.45); }
-      50% { box-shadow: 0 12px 28px -6px rgba(158, 104, 96, 0.5), 0 0 0 10px rgba(210, 166, 153, 0); }
+      0%, 100% { box-shadow: 0 8px 20px -6px rgba(158, 104, 96, 0.42), 0 0 0 0 rgba(210, 166, 153, 0.52); }
+      50% { box-shadow: 0 12px 28px -6px rgba(158, 104, 96, 0.52), 0 0 0 12px rgba(210, 166, 153, 0); }
     }
 
     .btn-outline-rg {
@@ -242,80 +286,63 @@
     }
 
     .guest-card-cover {
-      background: rgba(255, 253, 250, 0.86);
+      background: rgba(255, 253, 250, 0.88);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1.3px solid rgba(196, 155, 144, 0.65);
       border-radius: 16px;
       box-shadow: 0 10px 28px -10px rgba(158, 104, 96, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.75);
-      animation: cardFloat 6s ease-in-out infinite;
+      animation: cardFloat 5.5s ease-in-out infinite;
     }
 
-    /* Watercolor Wash Drift & Orchid Breeze Sway */
-    .wc-drift-a {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: wcDriftA 13s ease-in-out infinite alternate;
-      will-change: transform;
-    }
-    .wc-drift-b {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: wcDriftB 15s ease-in-out infinite alternate;
-      will-change: transform;
-    }
-    @keyframes wcDriftA {
-      0% { transform: translate3d(-6px, 0, 0) scale(1); }
-      100% { transform: translate3d(8px, 7px, 0) scale(1.04); }
-    }
-    @keyframes wcDriftB {
-      0% { transform: translate3d(7px, -4px, 0) scale(1.02); }
-      100% { transform: translate3d(-7px, 6px, 0) scale(0.98); }
-    }
-
+    /* Orchid Breeze Sway (no SVG filter attached, 100% crisp in Safari) */
     .orchid-sway-a {
-      transform-box: fill-box;
       transform-origin: 10% 95%;
-      animation: orchidSwayA 6.8s ease-in-out infinite;
+      animation: orchidSwayA 6.4s ease-in-out infinite;
       will-change: transform;
     }
     .orchid-sway-b {
-      transform-box: fill-box;
-      transform-origin: 10% 95%;
-      animation: orchidSwayB 7.8s ease-in-out infinite;
+      transform-origin: 90% 95%;
+      animation: orchidSwayB 7.4s ease-in-out infinite;
       will-change: transform;
     }
     @keyframes orchidSwayA {
       0%, 100% { transform: rotate(0deg) translateY(0px); }
-      50% { transform: rotate(2.6deg) translateY(-3px); }
+      50% { transform: rotate(2.8deg) translateY(-4px); }
     }
     @keyframes orchidSwayB {
       0%, 100% { transform: rotate(0deg) translateY(0px); }
-      50% { transform: rotate(-2.4deg) translateY(-2px); }
+      50% { transform: rotate(-2.6deg) translateY(-3px); }
     }
 
-    /* Fullscreen Cover / Splash Overlay */
+    /* Fullscreen Cover / Splash Overlay (explicit fallback CSS even without Tailwind) */
     #coverOverlay {
       position: fixed;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       z-index: 60;
       display: flex;
       justify-content: center;
       align-items: stretch;
       background-color: #EFEAE2;
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 1.05s;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.95s;
       will-change: transform, opacity;
     }
     #coverOverlay.is-open {
       opacity: 0;
-      transform: translate3d(0, -102%, 0) scale(0.98);
-      pointer-events: none;
+      transform: translate3d(0, -104%, 0) scale(0.98);
+      pointer-events: none !important;
       visibility: hidden;
     }
     .cover-inner {
       position: relative;
       width: 100%;
       max-width: 460px;
+      min-height: 100vh;
       min-height: 100dvh;
       background-color: var(--ivory);
       overflow: hidden;
@@ -330,13 +357,13 @@
     .cover-enter {
       opacity: 0;
       transform: translate3d(0, 22px, 0) scale(0.97);
-      animation: fadeSlideUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .delay-1 { animation-delay: 0.12s; }
-    .delay-2 { animation-delay: 0.28s; }
-    .delay-3 { animation-delay: 0.44s; }
-    .delay-4 { animation-delay: 0.62s; }
-    .delay-5 { animation-delay: 0.8s; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.25s; }
+    .delay-3 { animation-delay: 0.42s; }
+    .delay-4 { animation-delay: 0.58s; }
+    .delay-5 { animation-delay: 0.74s; }
 
     @keyframes fadeSlideUp {
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
@@ -345,28 +372,28 @@
     /* Hero Stagger Entrance (triggered when Cover opens) */
     .hero-anim {
       opacity: 0;
-      transform: translate3d(0, 26px, 0) scale(0.96);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 24px, 0) scale(0.96);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
     #home.hero-ready .hero-anim {
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
     }
-    #home.hero-ready .hero-d1 { transition-delay: 0.15s; }
-    #home.hero-ready .hero-d2 { transition-delay: 0.32s; }
-    #home.hero-ready .hero-d3 { transition-delay: 0.5s; }
-    #home.hero-ready .hero-d4 { transition-delay: 0.66s; }
-    #home.hero-ready .hero-d5 { transition-delay: 0.82s; }
-    #home.hero-ready .hero-d6 { transition-delay: 0.98s; }
+    #home.hero-ready .hero-d1 { transition-delay: 0.12s; }
+    #home.hero-ready .hero-d2 { transition-delay: 0.26s; }
+    #home.hero-ready .hero-d3 { transition-delay: 0.42s; }
+    #home.hero-ready .hero-d4 { transition-delay: 0.56s; }
+    #home.hero-ready .hero-d5 { transition-delay: 0.7s; }
+    #home.hero-ready .hero-d6 { transition-delay: 0.84s; }
 
     /* Gentle Floating Motion */
     .float-slow {
-      animation: cardFloat 5.5s ease-in-out infinite;
+      animation: cardFloat 5s ease-in-out infinite;
     }
     @keyframes cardFloat {
       0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -6px, 0); }
+      50% { transform: translate3d(0, -7px, 0); }
     }
 
     /* Scroll Arrow Bounce */
@@ -375,17 +402,17 @@
     }
     @keyframes bounceCue {
       0%, 100% { transform: translateY(0); opacity: 0.55; }
-      50% { transform: translateY(7px); opacity: 1; }
+      50% { transform: translateY(8px); opacity: 1; }
     }
 
     /* Heartbeat Icon */
     .heart-beat {
-      animation: heartBeat 2.4s ease-in-out infinite;
+      animation: heartBeat 2.2s ease-in-out infinite;
       transform-origin: center;
     }
     @keyframes heartBeat {
       0%, 100% { transform: scale(1); }
-      14% { transform: scale(1.2); }
+      14% { transform: scale(1.22); }
       28% { transform: scale(1); }
       42% { transform: scale(1.16); }
       60% { transform: scale(1); }
@@ -393,11 +420,11 @@
 
     /* Soft Icon Bob inside Event Cards */
     .icon-float {
-      animation: iconFloat 4.2s ease-in-out infinite;
+      animation: iconFloat 4s ease-in-out infinite;
     }
     @keyframes iconFloat {
       0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-4px) scale(1.04); }
+      50% { transform: translateY(-4px) scale(1.05); }
     }
 
     /* Countdown Tick Pop */
@@ -412,23 +439,23 @@
     /* Falling Floral Petals & Floating Sparkles */
     .petal-fall {
       position: absolute;
-      top: -30px;
+      top: -28px;
       pointer-events: none;
       will-change: transform, opacity;
       animation: petalFall linear infinite;
     }
     @keyframes petalFall {
       0% {
-        transform: translate3d(0, -10px, 0) rotate(0deg) rotateX(0deg);
+        transform: translate3d(0, -10px, 0) rotate(0deg);
         opacity: 0;
       }
-      10% { opacity: var(--p-opacity, 0.7); }
+      10% { opacity: var(--p-opacity, 0.72); }
       50% {
-        transform: translate3d(var(--p-sway, 34px), 52dvh, 0) rotate(185deg) rotateX(150deg);
+        transform: translate3d(var(--p-sway, 34px), 52vh, 0) rotate(185deg);
       }
       88% { opacity: var(--p-opacity, 0.65); }
       100% {
-        transform: translate3d(calc(var(--p-sway, 34px) * -0.5), 108dvh, 0) rotate(360deg) rotateX(320deg);
+        transform: translate3d(calc(var(--p-sway, 34px) * -0.5), 108vh, 0) rotate(360deg);
         opacity: 0;
       }
     }
@@ -437,9 +464,1798 @@
       position: absolute;
       border-radius: 9999px;
       pointer-events: none;
-      background: radial-gradient(circle, rgba(255,255,255,0.96) 0%, rgba(210,166,153,0.4) 55%, transparent 100%);
+      background: radial-gradient(circle, rgba(255,255,255,0.96) 0%, rgba(210,166,153,0.45) 55%, transparent 100%);
       animation: sparkleFloat ease-in-out infinite;
     }
     @keyframes sparkleFloat {
       0% { transform: translate3d(0, 0, 0) scale(0.65); opacity: 0; }
-      25% { opacity:
+      25% { opacity: 0.9; }
+      75% { opacity: 0.55; }
+      100% { transform: translate3d(18px, -110px, 0) scale(1.2); opacity: 0; }
+    }
+
+    /* Music Button Spin + Active Audio Ripple Halo */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-playing svg {
+      animation: spinSlow 6s linear infinite;
+    }
+    .spin-playing::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(182, 134, 124, 0.58);
+      animation: audioRipple 1.9s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes audioRipple {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      100% { transform: scale(1.48); opacity: 0; }
+    }
+
+    /* Varied Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) scale(0.985);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.reveal-left {
+      transform: translate3d(-28px, 10px, 0) scale(0.98);
+    }
+    .reveal.reveal-right {
+      transform: translate3d(28px, 10px, 0) scale(0.98);
+    }
+    .reveal.reveal-zoom {
+      transform: translate3d(0, 14px, 0) scale(0.92);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    .reveal-d1 { transition-delay: 0.08s; }
+    .reveal-d2 { transition-delay: 0.18s; }
+    .reveal-d3 { transition-delay: 0.28s; }
+
+    /* Smooth Gift Accordion */
+    .gift-accordion {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition: grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, margin-top 0.4s ease;
+    }
+    .gift-accordion > div {
+      overflow: hidden;
+    }
+    .gift-accordion.is-collapsed {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0 !important;
+    }
+
+    /* New Wish Slide-In Highlight */
+    .wish-new {
+      animation: wishSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1), wishGlow 2.4s ease-out;
+    }
+    @keyframes wishSlideIn {
+      from { opacity: 0; transform: translate3d(0, -14px, 0) scale(0.96); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes wishGlow {
+      0% { box-shadow: 0 0 0 2px rgba(210, 166, 153, 0.65), var(--shadow-soft); }
+      100% { box-shadow: var(--shadow-soft); }
+    }
+
+    /* Sticky Bottom Navigation Glass Pill */
+    .bottom-nav {
+      background: rgba(255, 253, 250, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(196, 155, 144, 0.45);
+      box-shadow: 0 12px 30px -8px rgba(94, 80, 75, 0.18);
+    }
+    .nav-item svg {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-item.active {
+      color: #9E6860;
+    }
+    .nav-item.active svg {
+      transform: translateY(-2px) scale(1.1);
+    }
+    .nav-item.active .nav-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .nav-dot {
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.25s ease;
+    }
+
+    /* Subtle scrollbar */
+    .custom-scroll::-webkit-scrollbar { width: 5px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(196, 155, 144, 0.1); border-radius: 99px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(196, 155, 144, 0.45); border-radius: 99px; }
+
+    /* Modal Smooth Entrance */
+    #adminModal:not(.hidden) > div {
+      animation: modalRise 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modalRise {
+      from { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.97); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Respect OS Reduce Motion safely — keep static petals visible! */
+    @media (prefers-reduced-motion: reduce) {
+      .desktop-backdrop, .spin-playing svg, .spin-playing::before,
+      .wc-blob-drift-a, .wc-blob-drift-b, .wc-blob-drift-c,
+      .orchid-sway-a, .orchid-sway-b, .float-slow, .guest-card-cover,
+      .scroll-cue, .heart-beat, .icon-float, .btn-pulse,
+      .btn-rosegold::after, .text-rosegold-grad {
+        animation: none !important;
+      }
+      .petal-fall, .sparkle-dot {
+        animation: none !important;
+        opacity: 0.45 !important;
+        top: var(--p-static-top, 20%) !important;
+      }
+      .reveal, .hero-anim, .cover-enter {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+      }
+      #coverOverlay {
+        transition: opacity 0.25s ease;
+      }
+    }
+
+    #toastBox {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    /* Direct clickability guarantee for Open Button */
+    #openInvitationBtn {
+      position: relative;
+      z-index: 30;
+      cursor: pointer;
+      touch-action: manipulation;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="cover-locked antialiased selection:bg-blush selection:text-ink">
+
+  <!-- Shared White Orchid Line-Art Symbol (NO SVG filter attached!) -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <g id="orchid-cluster-left" fill="none" stroke="rgba(255,255,255,0.92)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18,220 C35,175 68,140 120,98 C142,80 165,65 190,46" stroke-width="1.3" opacity="0.85" />
+        <path d="M22,220 C5,180 -6,140 20,104 C44,122 50,164 26,218" stroke-width="1.15" opacity="0.78" />
+        <path d="M55,222 C78,194 115,176 155,170 C138,198 105,216 62,222" stroke-width="1.1" opacity="0.72" />
+        <!-- Large Orchid 1 -->
+        <g transform="translate(88,128) rotate(-14)">
+          <path d="M0,0 C-18,-36 -48,-40 -42,-8 C-38,12 -14,16 0,0Z" stroke-width="1.25" />
+          <path d="M0,0 C18,-36 48,-40 42,-8 C38,12 14,16 0,0Z" stroke-width="1.25" />
+          <path d="M0,0 C-28,6 -42,32 -18,40 C-4,44 0,18 0,0Z" stroke-width="1.2" />
+          <path d="M0,0 C28,6 42,32 18,40 C4,44 0,18 0,0Z" stroke-width="1.2" />
+          <path d="M0,0 C-12,-46 12,-46 0,0Z" stroke-width="1.15" />
+          <path d="M-8,6 C-12,18 0,24 0,16 C0,24 12,18 8,6 C5,-4 -5,-4 -8,6Z" stroke-width="1.1" fill="rgba(255,255,255,0.16)" />
+          <circle cx="0" cy="2" r="2.2" fill="rgba(255,255,255,0.85)" stroke="none" />
+          <path d="M-4,-3 C-16,-14 -26,-16 -32,-10" stroke-width="0.6" opacity="0.6" />
+          <path d="M4,-3 C16,-14 26,-16 32,-10" stroke-width="0.6" opacity="0.6" />
+        </g>
+        <!-- Orchid 2 -->
+        <g transform="translate(36,68) rotate(-32) scale(0.76)">
+          <path d="M0,0 C-16,-32 -42,-34 -36,-6 C-32,10 -12,14 0,0Z" stroke-width="1.35" />
+          <path d="M0,0 C16,-32 42,-34 36,-6 C32,10 12,14 0,0Z" stroke-width="1.35" />
+          <path d="M0,0 C-24,6 -36,28 -14,34 C-2,38 0,14 0,0Z" stroke-width="1.25" />
+          <path d="M0,0 C24,6 36,28 14,34 C2,38 0,14 0,0Z" stroke-width="1.25" />
+          <path d="M0,0 C-10,-38 10,-38 0,0Z" stroke-width="1.2" />
+          <circle cx="0" cy="2" r="2" fill="rgba(255,255,255,0.85)" stroke="none" />
+        </g>
+        <!-- Buds -->
+        <path d="M160,64 C168,52 178,48 182,56 C186,64 172,72 160,64Z" stroke-width="1.15" />
+        <path d="M138,78 C144,64 156,58 160,68 C164,76 150,84 138,78Z" stroke-width="1.15" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Desktop Ambient Backdrop -->
+  <div class="desktop-backdrop"></div>
+
+  <!-- Soft Paper Texture Overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Hairline -->
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Ambient Falling Petals & Sparkles across Main Page -->
+  <div id="ambientLayer" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       1. FULLSCREEN COVER / SAMPUL PEMBUKA (PURE CSS WATERCOLOR)
+  ============================================================ -->
+  <div id="coverOverlay" role="dialog" aria-modal="true" aria-label="Sampul Undangan Pernikahan">
+    <div class="cover-inner">
+      <!-- Top Blush Pink Smooth CSS Watercolor Clouds -->
+      <div class="absolute inset-x-0 top-0 h-[48%] pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="wc-blob wc-blob-drift-a" style="width:320px;height:250px;top:-75px;left:-90px;background:radial-gradient(circle, rgba(248,207,212,0.92) 0%, rgba(248,207,212,0.45) 55%, transparent 78%);"></div>
+        <div class="wc-blob wc-blob-drift-b" style="width:310px;height:230px;top:-85px;right:-85px;background:radial-gradient(circle, rgba(242,182,190,0.88) 0%, rgba(248,207,212,0.42) 55%, transparent 78%);"></div>
+        <div class="wc-blob wc-blob-drift-c" style="width:280px;height:180px;top:-55px;left:50%;margin-left:-140px;background:radial-gradient(circle, rgba(251,228,231,0.9) 0%, rgba(251,228,231,0.3) 60%, transparent 80%);"></div>
+        <div class="wc-blob wc-blob-drift-b" style="width:190px;height:165px;top:95px;left:-75px;background:radial-gradient(circle, rgba(243,186,195,0.52) 0%, transparent 72%);"></div>
+        <div class="wc-blob wc-blob-drift-a" style="width:190px;height:165px;top:85px;right:-75px;background:radial-gradient(circle, rgba(248,207,212,0.55) 0%, transparent 72%);"></div>
+      </div>
+
+      <!-- Bottom Dusty Blue & Sage Smooth CSS Watercolor Clouds -->
+      <div class="absolute inset-x-0 bottom-0 h-[46%] pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="wc-blob wc-blob-drift-b" style="width:340px;height:245px;bottom:-85px;left:-95px;background:radial-gradient(circle, rgba(183,206,226,0.92) 0%, rgba(207,224,238,0.48) 55%, transparent 78%);"></div>
+        <div class="wc-blob wc-blob-drift-a" style="width:330px;height:245px;bottom:-85px;right:-90px;background:radial-gradient(circle, rgba(207,224,238,0.92) 0%, rgba(164,194,220,0.42) 55%, transparent 78%);"></div>
+        <div class="wc-blob wc-blob-drift-c" style="width:270px;height:185px;bottom:-55px;left:50%;margin-left:-135px;background:radial-gradient(circle, rgba(214,230,224,0.88) 0%, rgba(214,230,224,0.35) 60%, transparent 80%);"></div>
+        <div class="wc-blob wc-blob-drift-a" style="width:170px;height:160px;bottom:85px;right:-60px;background:radial-gradient(circle, rgba(164,194,220,0.42) 0%, transparent 72%);"></div>
+      </div>
+
+      <!-- Crisp White Orchid Line-Art Clusters (gentle breeze sway) -->
+      <svg class="orchid-sway-a absolute bottom-0 left-[-14px] w-[205px] h-[225px] pointer-events-none" viewBox="0 0 210 230" aria-hidden="true">
+        <use href="#orchid-cluster-left" x="0" y="0" />
+      </svg>
+      <svg class="orchid-sway-b absolute bottom-0 right-[-14px] w-[205px] h-[225px] pointer-events-none" viewBox="0 0 210 230" aria-hidden="true">
+        <g transform="translate(210, 0) scale(-1, 1)">
+          <use href="#orchid-cluster-left" x="0" y="0" />
+        </g>
+      </svg>
+
+      <!-- Floating Petals & Sparkles on Cover -->
+      <div id="coverParticles" class="absolute inset-0 pointer-events-none overflow-hidden" style="z-index: 5;"></div>
+
+      <!-- Clean Stacked Typography -->
+      <div class="relative w-full px-7 py-10 flex flex-col items-center text-center" style="z-index: 20;">
+        <p class="cover-enter delay-1 font-serif uppercase tracking-[0.28em] text-[12px] text-rosegold-dark font-medium mb-6">
+          Undangan Pernikahan
+        </p>
+
+        <h1 class="cover-enter delay-2 font-script text-rosegold-grad leading-[1.15] select-none mb-5">
+          <span class="block text-[72px] sm:text-[78px] leading-[1.08]" id="coverBrideNick">Icha</span>
+          <span class="block font-serif italic text-[32px] my-0.5 text-rosegold-dark/80 leading-none" style="-webkit-text-fill-color:#B6867C;">&amp;</span>
+          <span class="block text-[72px] sm:text-[78px] leading-[1.12] pb-2" id="coverGroomNick">Aufa</span>
+        </h1>
+
+        <p class="cover-enter delay-3 font-serif text-[20px] tracking-[0.06em] text-ink font-medium mb-8" id="coverDateText">
+          Sabtu, 8 Mei 2027
+        </p>
+
+        <!-- Minimalist Guest Card -->
+        <div class="cover-enter delay-4 w-full max-w-[330px] mb-7">
+          <div class="guest-card-cover px-6 py-5">
+            <p class="font-serif text-[15px] text-ink mb-2">
+              Kepada Yth. Bapak/Ibu/Saudara/i:
+            </p>
+            <p id="coverGuestName" class="font-serif text-[24px] font-semibold text-rosegold-dark leading-snug py-1.5 min-h-[42px]">
+              Tamu Undangan
+            </p>
+            <p class="font-serif text-[15px] text-ink mb-2.5">di Tempat</p>
+            <p class="font-serif italic text-[11.5px] text-ink-muted leading-tight">
+              *Mohon maaf apabila ada kesalahan penulisan nama/gelar
+            </p>
+          </div>
+        </div>
+
+        <div class="cover-enter delay-5">
+          <button id="openInvitationBtn" type="button" onclick="window.bukaUndangan && window.bukaUndangan()"
+            class="btn-rosegold btn-pulse rounded-full px-8 py-3.5 text-[13.5px] font-medium tracking-wide inline-flex items-center gap-2.5 cursor-pointer">
+            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span class="pointer-events-none">Buka Undangan</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Fail-Safe Open Script (runs independently of main script) -->
+  <script>
+    window.__invitationOpened = false;
+    window.bukaUndangan = function () {
+      if (window.__invitationOpened) return;
+      window.__invitationOpened = true;
+      var cover = document.getElementById("coverOverlay");
+      if (cover) {
+        cover.classList.add("is-open");
+        cover.style.pointerEvents = "none";
+        setTimeout(function () {
+          if (cover) cover.style.display = "none";
+        }, 1050);
+      }
+      if (document.body) document.body.classList.remove("cover-locked");
+      if (document.documentElement) document.documentElement.classList.remove("cover-locked");
+      try { window.scrollTo(0, 0); } catch (e) {}
+      try {
+        if (typeof window.onInvitationOpened === "function") {
+          window.onInvitationOpened();
+        } else {
+          var home = document.getElementById("home");
+          if (home) home.classList.add("hero-ready");
+        }
+      } catch (e) {}
+    };
+  </script>
+
+  <!-- ============================================================
+       MAIN SCROLLABLE INVITATION APP
+  ============================================================ -->
+  <div class="app-frame">
+
+    <!-- Floating Music Button (Top-Right) -->
+    <button id="musicToggleBtn" type="button" aria-label="Putar atau jeda musik" title="Musik Latar"
+      class="fixed top-4 right-4 z-40 w-10 h-10 rounded-full bg-cream/90 backdrop-blur-md border border-[#C49B90]/70 shadow-md flex items-center justify-center text-rosegold-dark hover:scale-105 active:scale-95 transition-transform cursor-pointer">
+      <svg id="musicIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+      </svg>
+    </button>
+
+    <!-- ============================================================
+         2. HERO SECTION
+    ============================================================ -->
+    <section id="home" class="relative min-h-[96dvh] flex flex-col items-center justify-center px-6 pt-20 pb-20 text-center overflow-hidden">
+      <!-- Top Blush Watercolor Clouds (with Parallax) -->
+      <div id="heroParallaxTop" class="absolute inset-x-0 top-0 h-[360px] pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="wc-blob wc-blob-drift-a" style="width:310px;height:230px;top:-70px;left:-90px;background:radial-gradient(circle, rgba(248,207,212,0.88) 0%, transparent 76%);"></div>
+        <div class="wc-blob wc-blob-drift-b" style="width:300px;height:220px;top:-75px;right:-85px;background:radial-gradient(circle, rgba(242,182,190,0.84) 0%, transparent 76%);"></div>
+        <div class="wc-blob wc-blob-drift-c" style="width:240px;height:150px;top:-45px;left:50%;margin-left:-120px;background:radial-gradient(circle, rgba(251,228,231,0.82) 0%, transparent 76%);"></div>
+      </div>
+
+      <!-- Bottom Dusty Blue & Sage Clouds + Animated White Orchid (with Parallax) -->
+      <div id="heroParallaxBottom" class="absolute inset-x-0 bottom-0 h-[270px] pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="wc-blob wc-blob-drift-b" style="width:320px;height:210px;bottom:-75px;left:-85px;background:radial-gradient(circle, rgba(207,224,238,0.86) 0%, transparent 76%);"></div>
+        <div class="wc-blob wc-blob-drift-a" style="width:320px;height:210px;bottom:-80px;right:-85px;background:radial-gradient(circle, rgba(214,230,224,0.86) 0%, transparent 76%);"></div>
+        <svg class="orchid-sway-a absolute bottom-0 left-[-20px] w-[180px] h-[195px]" viewBox="0 0 210 230">
+          <use href="#orchid-cluster-left" x="0" y="0" />
+        </svg>
+        <svg class="orchid-sway-b absolute bottom-0 right-[-20px] w-[180px] h-[195px]" viewBox="0 0 210 230">
+          <g transform="translate(210, 0) scale(-1, 1)">
+            <use href="#orchid-cluster-left" x="0" y="0" />
+          </g>
+        </svg>
+      </div>
+
+      <div id="heroContent" class="relative z-10 w-full flex flex-col items-center">
+        <p class="hero-anim hero-d1 font-serif uppercase tracking-[0.28em] text-[12px] text-rosegold-dark font-medium mb-8">
+          The Wedding Of
+        </p>
+
+        <div class="hero-anim hero-d2 mb-7">
+          <h2 class="float-slow font-script text-rosegold-grad leading-[1.15] select-none">
+            <span class="block text-[80px] sm:text-[88px] leading-[1.08]" id="heroBrideNick">Icha</span>
+            <span class="block font-serif italic text-[36px] my-0.5 text-rosegold-dark/80 leading-none" style="-webkit-text-fill-color:#B6867C;">&amp;</span>
+            <span class="block text-[80px] sm:text-[88px] leading-[1.12] pb-2" id="heroGroomNick">Aufa</span>
+          </h2>
+        </div>
+
+        <p class="hero-anim hero-d3 font-serif text-[21px] tracking-[0.06em] text-ink font-medium mb-9" id="heroDateText">
+          Sabtu, 8 Mei 2027
+        </p>
+
+        <!-- Live Countdown Timer -->
+        <div class="hero-anim hero-d4 grid grid-cols-4 gap-2.5 w-full max-w-[340px] mb-7" aria-label="Hitung mundur hari pernikahan">
+          <div class="wc-card py-3 px-1.5 rounded-2xl">
+            <div id="cdDays" class="font-serif text-[26px] font-semibold text-rosegold-dark leading-none">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-ink-muted mt-1.5">Hari</div>
+          </div>
+          <div class="wc-card py-3 px-1.5 rounded-2xl">
+            <div id="cdHours" class="font-serif text-[26px] font-semibold text-rosegold-dark leading-none">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-ink-muted mt-1.5">Jam</div>
+          </div>
+          <div class="wc-card py-3 px-1.5 rounded-2xl">
+            <div id="cdMinutes" class="font-serif text-[26px] font-semibold text-rosegold-dark leading-none">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-ink-muted mt-1.5">Menit</div>
+          </div>
+          <div class="wc-card py-3 px-1.5 rounded-2xl">
+            <div id="cdSeconds" class="font-serif text-[26px] font-semibold text-rosegold-dark leading-none">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-ink-muted mt-1.5">Detik</div>
+          </div>
+        </div>
+
+        <!-- Save to Calendar Buttons -->
+        <div class="hero-anim hero-d5 flex flex-wrap justify-center gap-2.5 mb-8">
+          <button id="saveCalendarBtn" type="button" class="btn-outline-rg rounded-full px-5 py-2.5 text-[12px] font-medium inline-flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Simpan Kalender (.ics)</span>
+          </button>
+          <a id="gcalLinkBtn" href="#" target="_blank" rel="noopener" class="btn-outline-rg rounded-full px-5 py-2.5 text-[12px] font-medium inline-flex items-center gap-2">
+            <span>Google Calendar</span>
+          </a>
+        </div>
+
+        <!-- Scroll Cue Indicator -->
+        <a href="#ayat" aria-label="Gulir ke bawah" class="hero-anim hero-d6 scroll-cue inline-flex flex-col items-center gap-1 text-rosegold-dark/75 hover:text-rosegold-dark transition-colors">
+          <span class="text-[9.5px] uppercase tracking-[0.26em] font-medium">Gulir</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. BISMILLAH & AYAT SUCI QS. AR-RUM : 21
+    ============================================================ -->
+    <section id="ayat" class="relative px-6 py-12 text-center z-10">
+      <div class="reveal reveal-zoom wc-card px-6 py-8">
+        <p class="font-arabic text-[22px] text-rosegold-dark mb-4" dir="rtl">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </p>
+
+        <div class="flex items-center justify-center gap-3 mb-5">
+          <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#C49B90]"></span>
+          <svg class="w-4 h-4 text-rosegold-dark/80 heart-beat" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#C49B90]"></span>
+        </div>
+
+        <p class="font-arabic text-[23px] leading-[1.9] text-rosegold-dark mb-4" dir="rtl">
+          وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
+        </p>
+
+        <p class="font-serif italic text-[16px] leading-relaxed text-ink mb-3">
+          "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berfikir."
+        </p>
+
+        <p class="text-[11px] uppercase tracking-[0.22em] font-semibold text-rosegold-dark">
+          QS. Ar-Rum : 21
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. PROFIL MEMPELAI
+    ============================================================ -->
+    <section id="mempelai" class="relative px-6 py-14 text-center overflow-hidden z-10">
+      <div class="wc-blob wc-blob-drift-a" style="width:240px;height:240px;top:36px;right:-100px;background:radial-gradient(circle, rgba(248,207,212,0.58) 0%, transparent 74%);"></div>
+
+      <div class="relative z-10">
+        <p class="reveal font-serif text-[21px] font-semibold text-rosegold-dark mb-2">
+          Assalamu'alaikum Wr. Wb.
+        </p>
+        <p class="reveal reveal-d1 text-[13px] leading-relaxed text-ink-muted max-w-[360px] mx-auto mb-10">
+          Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta'ala, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
+        </p>
+
+        <!-- Mempelai Wanita -->
+        <div class="reveal reveal-left wc-card px-6 py-8 mb-4">
+          <div id="bridePhotoContainer" class="hidden w-28 h-28 mx-auto mb-5 rounded-full overflow-hidden border-2 border-white shadow-md"></div>
+
+          <p class="text-[10.5px] uppercase tracking-[0.22em] text-ink-muted mb-1.5">Mempelai Wanita</p>
+          <h3 id="brideFullName" class="font-script text-[44px] leading-tight text-rosegold-grad mb-2">
+            Laily Saala Putri
+          </h3>
+          <p class="font-serif text-[16px] text-ink font-medium leading-relaxed" id="brideParents">
+            Putri dari Bapak Sunaryo &amp; Ibu Mutiah
+          </p>
+          <a id="brideIgLink" href="#" target="_blank" rel="noopener"
+            class="hidden mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-[#C49B90]/60 bg-white/75 text-[11.5px] text-rosegold-dark hover:bg-white transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span id="brideIgHandle"></span>
+          </a>
+        </div>
+
+        <!-- Ampersand Divider -->
+        <div class="reveal reveal-zoom my-3">
+          <span class="float-slow inline-block font-serif italic text-[38px] text-rosegold-grad leading-none">&amp;</span>
+        </div>
+
+        <!-- Mempelai Pria -->
+        <div class="reveal reveal-right wc-card px-6 py-8">
+          <div id="groomPhotoContainer" class="hidden w-28 h-28 mx-auto mb-5 rounded-full overflow-hidden border-2 border-white shadow-md"></div>
+
+          <p class="text-[10.5px] uppercase tracking-[0.22em] text-ink-muted mb-1.5">Mempelai Pria</p>
+          <h3 id="groomFullName" class="font-script text-[44px] leading-tight text-rosegold-grad mb-2">
+            Muhammad Inamul Aufa
+          </h3>
+          <p class="font-serif text-[16px] text-ink font-medium leading-relaxed" id="groomParents">
+            Bin Bapak Sudar &amp; Ibu Kustini
+          </p>
+          <a id="groomIgLink" href="#" target="_blank" rel="noopener"
+            class="hidden mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-[#C49B90]/60 bg-white/75 text-[11.5px] text-rosegold-dark hover:bg-white transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span id="groomIgHandle"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. RANGKAIAN ACARA
+    ============================================================ -->
+    <section id="acara" class="relative px-6 py-14 text-center overflow-hidden z-10">
+      <div class="wc-blob wc-blob-drift-b" style="width:240px;height:240px;bottom:-30px;left:-100px;background:radial-gradient(circle, rgba(207,224,238,0.62) 0%, transparent 74%);"></div>
+
+      <div class="relative z-10">
+        <p class="reveal uppercase tracking-[0.22em] text-[10.5px] text-ink-muted mb-1">Save The Date</p>
+        <h2 class="reveal reveal-d1 font-script text-[48px] text-rosegold-grad leading-tight mb-8">Rangkaian Acara</h2>
+
+        <!-- Akad Nikah Card -->
+        <div class="reveal reveal-left wc-card p-6 mb-5">
+          <div class="icon-float w-11 h-11 mx-auto mb-3 rounded-full bg-blush/40 border border-[#C49B90]/50 flex items-center justify-center text-rosegold-dark">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-[26px] font-semibold text-rosegold-dark mb-3">Akad Nikah</h3>
+
+          <div class="space-y-1.5 text-[13.5px] text-ink mb-5">
+            <p class="font-semibold" id="akadDateText">Sabtu, 8 Mei 2027</p>
+            <p class="text-ink-muted" id="akadTimeText">Pukul 08.00 – 10.00 WIB</p>
+            <div class="w-10 h-[1px] bg-[#C49B90]/60 mx-auto my-2.5"></div>
+            <p class="font-semibold text-[14.5px]" id="akadVenueText">[Nama Masjid / Lokasi Akad]</p>
+            <p class="text-[12.5px] text-ink-muted leading-relaxed px-2" id="akadAddressText">[Alamat Lengkap Lokasi Akad Nikah]</p>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-2">
+            <a id="akadMapsLink" href="https://maps.google.com/?q=Kediri" target="_blank" rel="noopener"
+              class="btn-rosegold inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[12px] font-medium">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Buka Google Maps</span>
+            </a>
+            <button type="button" onclick="copyText(INVITATION_CONFIG.akadVenue + ' - ' + INVITATION_CONFIG.akadAddress, 'Alamat Akad Nikah disalin!')"
+              class="btn-outline-rg rounded-full px-4 py-2.5 text-[12px] font-medium cursor-pointer">
+              Salin Alamat
+            </button>
+          </div>
+        </div>
+
+        <!-- Resepsi Card -->
+        <div class="reveal reveal-right wc-card p-6">
+          <div class="icon-float w-11 h-11 mx-auto mb-3 rounded-full bg-skywash/50 border border-[#C49B90]/50 flex items-center justify-center text-rosegold-dark" style="animation-delay: 0.7s;">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-[26px] font-semibold text-rosegold-dark mb-3">Resepsi</h3>
+
+          <div class="space-y-1.5 text-[13.5px] text-ink mb-5">
+            <p class="font-semibold" id="resepsiDateText">Sabtu, 8 Mei 2027</p>
+            <p class="text-ink-muted" id="resepsiTimeText">Pukul 11.00 – 14.00 WIB</p>
+            <div class="w-10 h-[1px] bg-[#C49B90]/60 mx-auto my-2.5"></div>
+            <p class="font-semibold text-[14.5px]" id="resepsiVenueText">[Nama Gedung / Kediaman Resepsi]</p>
+            <p class="text-[12.5px] text-ink-muted leading-relaxed px-2" id="resepsiAddressText">[Alamat Lengkap Lokasi Resepsi]</p>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-2">
+            <a id="resepsiMapsLink" href="https://maps.google.com/?q=Kediri" target="_blank" rel="noopener"
+              class="btn-rosegold inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[12px] font-medium">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Buka Google Maps</span>
+            </a>
+            <button type="button" onclick="copyText(INVITATION_CONFIG.resepsiVenue + ' - ' + INVITATION_CONFIG.resepsiAddress, 'Alamat Resepsi disalin!')"
+              class="btn-outline-rg rounded-full px-4 py-2.5 text-[12px] font-medium cursor-pointer">
+              Salin Alamat
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. AMPLOP DIGITAL / TANDA KASIH
+    ============================================================ -->
+    <section id="gift" class="relative px-6 py-14 text-center z-10">
+      <div class="reveal reveal-zoom wc-card px-6 py-8">
+        <p class="uppercase tracking-[0.22em] text-[10.5px] text-ink-muted mb-1">Wedding Gift</p>
+        <h2 class="font-script text-[46px] text-rosegold-grad leading-tight mb-3">Tanda Kasih</h2>
+        <p class="text-[12.5px] leading-relaxed text-ink-muted mb-6">
+          Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun apabila memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui:
+        </p>
+
+        <button id="toggleGiftBtn" type="button" class="btn-rosegold rounded-full px-7 py-2.5 text-[12.5px] font-medium inline-flex items-center gap-2 cursor-pointer mb-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+          </svg>
+          <span>Tampilkan / Sembunyikan</span>
+        </button>
+
+        <div id="giftContent" class="gift-accordion mt-6 text-left">
+          <div class="space-y-4">
+            <div id="bankCardsContainer" class="space-y-4"></div>
+
+            <!-- Physical Gift Card -->
+            <div class="rounded-2xl border border-[#C49B90]/50 bg-cream/90 p-5 shadow-sm">
+              <div class="flex items-center gap-2.5 mb-2">
+                <div class="w-8 h-8 rounded-full bg-sage/70 flex items-center justify-center text-ink">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                  </svg>
+                </div>
+                <span class="font-serif text-[19px] font-semibold text-rosegold-dark">Kirim Kado</span>
+              </div>
+              <p id="giftAddressText" class="text-[12.5px] text-ink-muted leading-relaxed mb-3.5"></p>
+              <button type="button" onclick="copyText(INVITATION_CONFIG.giftAddress, 'Alamat pengiriman kado disalin!')"
+                class="btn-outline-rg w-full rounded-xl py-2 text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                </svg>
+                <span>Salin Alamat</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. RSVP & BUKU TAMU
+    ============================================================ -->
+    <section id="rsvp" class="relative px-6 py-14 z-10">
+      <div class="text-center mb-7">
+        <p class="reveal uppercase tracking-[0.22em] text-[10.5px] text-ink-muted mb-1">Wishes &amp; Confirmation</p>
+        <h2 class="reveal reveal-d1 font-script text-[48px] text-rosegold-grad leading-tight">RSVP &amp; Ucapan</h2>
+        <p class="reveal reveal-d2 text-[12.5px] text-ink-muted mt-1">Mohon konfirmasi kehadiran dan berikan doa terbaik untuk kami.</p>
+      </div>
+
+      <!-- Summary Counts -->
+      <div class="reveal reveal-zoom grid grid-cols-3 gap-2.5 mb-5 text-center">
+        <div class="rounded-2xl bg-sage/55 border border-[#C49B90]/40 py-2.5 px-2">
+          <div id="countHadir" class="font-serif text-[24px] font-bold text-[#4C7A68] leading-none">0</div>
+          <div class="text-[10.5px] font-medium text-ink-muted mt-1">Hadir</div>
+        </div>
+        <div class="rounded-2xl bg-blush/45 border border-[#C49B90]/40 py-2.5 px-2">
+          <div id="countTidak" class="font-serif text-[24px] font-bold text-[#A35E66] leading-none">0</div>
+          <div class="text-[10.5px] font-medium text-ink-muted mt-1">Tidak Hadir</div>
+        </div>
+        <div class="rounded-2xl bg-skywash/55 border border-[#C49B90]/40 py-2.5 px-2">
+          <div id="countRagu" class="font-serif text-[24px] font-bold text-[#5A7B99] leading-none">0</div>
+          <div class="text-[10.5px] font-medium text-ink-muted mt-1">Masih Ragu</div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form id="rsvpForm" class="reveal wc-card p-5 space-y-4 mb-6">
+        <div>
+          <label for="rsvpName" class="block text-[11.5px] font-semibold text-ink mb-1.5">Nama Anda</label>
+          <input id="rsvpName" type="text" required placeholder="Masukkan nama lengkap"
+            class="w-full rounded-xl border border-[#C49B90]/60 bg-white/85 px-3.5 py-2.5 text-[13px] text-ink placeholder:text-ink-muted/60 focus:outline-none focus:border-rosegold-dark transition-colors" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="rsvpStatus" class="block text-[11.5px] font-semibold text-ink mb-1.5">Kehadiran</label>
+            <select id="rsvpStatus"
+              class="w-full rounded-xl border border-[#C49B90]/60 bg-white/85 px-3 py-2.5 text-[13px] text-ink focus:outline-none focus:border-rosegold-dark transition-colors">
+              <option value="Hadir">Hadir</option>
+              <option value="Tidak Hadir">Tidak Hadir</option>
+              <option value="Masih Ragu">Masih Ragu</option>
+            </select>
+          </div>
+          <div>
+            <label for="rsvpPax" class="block text-[11.5px] font-semibold text-ink mb-1.5">Jumlah Tamu</label>
+            <select id="rsvpPax"
+              class="w-full rounded-xl border border-[#C49B90]/60 bg-white/85 px-3 py-2.5 text-[13px] text-ink focus:outline-none focus:border-rosegold-dark transition-colors">
+              <option value="1">1 Orang</option>
+              <option value="2">2 Orang</option>
+              <option value="3">3 Orang</option>
+              <option value="4">4 Orang</option>
+              <option value="5">5 Orang</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="rsvpMessage" class="block text-[11.5px] font-semibold text-ink mb-1.5">Ucapan &amp; Doa</label>
+          <textarea id="rsvpMessage" rows="3" required placeholder="Tuliskan ucapan & doa restu untuk Icha & Aufa..."
+            class="w-full rounded-xl border border-[#C49B90]/60 bg-white/85 px-3.5 py-2.5 text-[13px] text-ink placeholder:text-ink-muted/60 focus:outline-none focus:border-rosegold-dark resize-none transition-colors"></textarea>
+        </div>
+
+        <div class="space-y-2.5 pt-1">
+          <button type="submit" class="btn-rosegold w-full rounded-full py-3 text-[13px] font-semibold cursor-pointer">
+            Kirim Ucapan &amp; RSVP
+          </button>
+          <button id="rsvpWaBtn" type="button" class="btn-outline-rg w-full rounded-full py-2.5 text-[12px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4 text-[#4C7A68]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.62-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.13.07.72-.17 1.4z"/>
+            </svg>
+            <span>Konfirmasi via WhatsApp</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Wishes List -->
+      <div id="wishesList" class="space-y-3 max-h-[380px] overflow-y-auto custom-scroll pr-1"></div>
+    </section>
+
+    <!-- ============================================================
+         8. PENUTUP
+    ============================================================ -->
+    <footer class="relative px-6 pt-16 pb-28 text-center overflow-hidden z-10">
+      <div class="absolute inset-x-0 bottom-0 h-[260px] pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="wc-blob wc-blob-drift-b" style="width:320px;height:210px;bottom:-75px;left:-85px;background:radial-gradient(circle, rgba(183,206,226,0.9) 0%, transparent 76%);"></div>
+        <div class="wc-blob wc-blob-drift-a" style="width:320px;height:210px;bottom:-80px;right:-85px;background:radial-gradient(circle, rgba(207,224,238,0.9) 0%, transparent 76%);"></div>
+        <div class="wc-blob wc-blob-drift-c" style="width:260px;height:170px;bottom:-55px;left:50%;margin-left:-130px;background:radial-gradient(circle, rgba(214,230,224,0.85) 0%, transparent 78%);"></div>
+        <svg class="orchid-sway-a absolute bottom-0 left-[-20px] w-[185px] h-[200px]" viewBox="0 0 210 230">
+          <use href="#orchid-cluster-left" x="0" y="0" />
+        </svg>
+        <svg class="orchid-sway-b absolute bottom-0 right-[-20px] w-[185px] h-[200px]" viewBox="0 0 210 230">
+          <g transform="translate(210, 0) scale(-1, 1)">
+            <use href="#orchid-cluster-left" x="0" y="0" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="relative z-10">
+        <p class="reveal text-[13px] leading-relaxed text-ink max-w-[340px] mx-auto mb-5">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+        </p>
+        <p class="reveal reveal-d1 font-serif text-[20px] font-semibold text-rosegold-dark mb-4">
+          Wassalamu'alaikum Wr. Wb.
+        </p>
+        <p class="reveal reveal-d1 text-[11px] uppercase tracking-[0.22em] text-ink-muted mb-2">
+          Kami yang berbahagia,
+        </p>
+        <div class="reveal reveal-zoom reveal-d2">
+          <p id="footerCoupleText" class="float-slow font-script text-[54px] text-rosegold-grad leading-none mb-3">
+            Icha &amp; Aufa
+          </p>
+        </div>
+        <p id="footerFullNames" class="reveal reveal-d2 font-serif text-[15px] text-ink font-medium mb-4">
+          Laily Saala Putri &amp; Muhammad Inamul Aufa
+        </p>
+        <div class="reveal reveal-d3 text-[11.5px] text-ink-muted leading-relaxed mb-8 space-y-0.5">
+          <p>Keluarga Bapak Sunaryo &amp; Ibu Mutiah</p>
+          <p>Keluarga Bapak Sudar &amp; Ibu Kustini</p>
+        </div>
+
+        <div class="text-[11px] text-ink-muted space-y-1">
+          <button type="button" onclick="openAdminModal()" class="underline underline-offset-4 text-rosegold-dark/80 hover:text-rosegold-dark cursor-pointer">
+            Panel Pengelola
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============================================================
+         STICKY BOTTOM NAVIGATION (5 MENU)
+    ============================================================ -->
+    <nav aria-label="Navigasi Undangan" class="fixed bottom-3.5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-[432px] bottom-nav rounded-full px-2 py-2 flex items-center justify-around">
+      <a href="#home" class="nav-item active flex flex-col items-center gap-0.5 px-2.5 py-1 text-[10px] font-medium text-ink-muted transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V10"/></svg>
+        <span>Beranda</span>
+        <span class="nav-dot w-1 h-1 rounded-full bg-rosegold-dark"></span>
+      </a>
+      <a href="#mempelai" class="nav-item flex flex-col items-center gap-0.5 px-2.5 py-1 text-[10px] font-medium text-ink-muted transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        <span>Mempelai</span>
+        <span class="nav-dot w-1 h-1 rounded-full bg-rosegold-dark"></span>
+      </a>
+      <a href="#acara" class="nav-item flex flex-col items-center gap-0.5 px-2.5 py-1 text-[10px] font-medium text-ink-muted transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span>Acara</span>
+        <span class="nav-dot w-1 h-1 rounded-full bg-rosegold-dark"></span>
+      </a>
+      <a href="#gift" class="nav-item flex flex-col items-center gap-0.5 px-2.5 py-1 text-[10px] font-medium text-ink-muted transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+        <span>Amplop</span>
+        <span class="nav-dot w-1 h-1 rounded-full bg-rosegold-dark"></span>
+      </a>
+      <a href="#rsvp" class="nav-item flex flex-col items-center gap-0.5 px-2.5 py-1 text-[10px] font-medium text-ink-muted transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+        <span>Ucapan</span>
+        <span class="nav-dot w-1 h-1 rounded-full bg-rosegold-dark"></span>
+      </a>
+    </nav>
+
+  </div><!-- /app-frame -->
+
+  <!-- ============================================================
+       HOST / ADMIN PANEL MODAL
+  ============================================================ -->
+  <div id="adminModal" class="fixed inset-0 z-[80] hidden bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+    <div class="w-full max-w-[540px] max-h-[90dvh] bg-cream rounded-t-3xl sm:rounded-3xl shadow-2xl border border-[#C49B90]/50 flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#C49B90]/30 bg-ivory">
+        <div>
+          <h3 class="font-serif text-[22px] font-semibold text-rosegold-dark leading-none">Panel Pengelola Undangan</h3>
+          <p class="text-[11px] text-ink-muted mt-1">Generator Link Tamu, Edit Data &amp; Export HTML</p>
+        </div>
+        <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white border border-[#C49B90]/40 text-ink flex items-center justify-center hover:bg-blush/30 cursor-pointer">×</button>
+      </div>
+
+      <div class="grid grid-cols-3 border-b border-[#C49B90]/30 bg-white/70 text-[12px] font-semibold">
+        <button type="button" data-tab="guests" class="admin-tab py-3 text-rosegold-dark border-b-2 border-rosegold-dark cursor-pointer">1. Link Tamu</button>
+        <button type="button" data-tab="edit" class="admin-tab py-3 text-ink-muted border-b-2 border-transparent cursor-pointer">2. Edit Data</button>
+        <button type="button" data-tab="export" class="admin-tab py-3 text-ink-muted border-b-2 border-transparent cursor-pointer">3. Export</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto custom-scroll flex-1 space-y-5 text-[12.5px]">
+        <!-- TAB 1: LINK TAMU -->
+        <div id="tab-guests" class="admin-tab-panel space-y-4">
+          <div>
+            <label class="block text-[11px] font-semibold text-ink mb-1">URL Undangan Anda (Setelah Upload / Hosting)</label>
+            <input id="genBaseUrl" type="url" class="w-full rounded-xl border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px] text-ink" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-ink mb-1">Daftar Nama Tamu (1 nama per baris)</label>
+            <textarea id="genGuestInput" rows="4" class="w-full rounded-xl border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px] text-ink resize-none" placeholder="Aufa CN&#10;Budi Santoso &amp; Keluarga&#10;Siti Rahma"></textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-ink mb-1">Template Pesan WhatsApp</label>
+            <textarea id="genWaTemplate" rows="6" class="w-full rounded-xl border border-[#C49B90]/60 bg-white px-3 py-2 text-[11.5px] text-ink resize-none"></textarea>
+          </div>
+          <button type="button" onclick="generateGuestLinks()" class="btn-rosegold w-full rounded-full py-2.5 text-[13px] font-semibold cursor-pointer">
+            Buat Link Tamu Sekarang
+          </button>
+          <div id="genResults" class="space-y-2.5 pt-2"></div>
+        </div>
+
+        <!-- TAB 2: EDIT DATA -->
+        <div id="tab-edit" class="admin-tab-panel hidden space-y-3.5">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">Panggilan Wanita</label>
+              <input id="edBrideNick" type="text" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">Panggilan Pria</label>
+              <input id="edGroomNick" type="text" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Nama Lengkap Mempelai Wanita</label>
+            <input id="edBrideFull" type="text" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Orang Tua Mempelai Wanita</label>
+            <input id="edBrideParents" type="text" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Instagram Wanita (opsional)</label>
+            <input id="edBrideIg" type="text" placeholder="@username" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Nama Lengkap Mempelai Pria</label>
+            <input id="edGroomFull" type="text" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Orang Tua Mempelai Pria</label>
+            <input id="edGroomParents" type="text" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Instagram Pria (opsional)</label>
+            <input id="edGroomIg" type="text" placeholder="@username" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" />
+          </div>
+
+          <hr class="border-[#C49B90]/30 my-2" />
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">Teks Tanggal Acara</label>
+              <input id="edDateDisplay" type="text" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">No. WA Konfirmasi</label>
+              <input id="edHostWa" type="text" placeholder="6281234567890" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Waktu &amp; Tempat Akad Nikah</label>
+            <input id="edAkadTime" type="text" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px] mb-1.5" placeholder="Pukul 08.00 – 10.00 WIB" />
+            <input id="edAkadVenue" type="text" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px] mb-1.5" placeholder="Nama Masjid / Lokasi" />
+            <input id="edAkadAddress" type="text" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px] mb-1.5" placeholder="Alamat Lengkap" />
+            <input id="edAkadMaps" type="url" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" placeholder="Link Google Maps" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Waktu &amp; Tempat Resepsi</label>
+            <input id="edResepsiTime" type="text" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px] mb-1.5" placeholder="Pukul 11.00 – 14.00 WIB" />
+            <input id="edResepsiVenue" type="text" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px] mb-1.5" placeholder="Nama Gedung / Kediaman" />
+            <input id="edResepsiAddress" type="text" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px] mb-1.5" placeholder="Alamat Lengkap" />
+            <input id="edResepsiMaps" type="url" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" placeholder="Link Google Maps" />
+          </div>
+
+          <hr class="border-[#C49B90]/30 my-2" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="edBank1Name" type="text" placeholder="Nama Bank 1" class="rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" />
+            <input id="edBank1Num" type="text" placeholder="No. Rekening 1" class="rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" />
+            <input id="edBank1Owner" type="text" placeholder="a.n. Laily Saala Putri" class="col-span-2 rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="edBank2Name" type="text" placeholder="Nama Bank 2" class="rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" />
+            <input id="edBank2Num" type="text" placeholder="No. Rekening 2" class="rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" />
+            <input id="edBank2Owner" type="text" placeholder="a.n. Muhammad Inamul Aufa" class="col-span-2 rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Alamat Kirim Kado</label>
+            <textarea id="edGiftAddress" rows="2" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px] resize-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">URL Musik MP3 Kustom (opsional)</label>
+            <input id="edMusicUrl" type="url" placeholder="Kosongkan untuk musik piano lembut bawaan" class="w-full rounded-lg border border-[#C49B90]/60 bg-white px-3 py-2 text-[12px]" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-[11px]">
+            <label class="border border-dashed border-[#C49B90] rounded-xl p-2 text-center cursor-pointer bg-white hover:bg-blush/15">
+              Upload Foto Icha (opsional)
+              <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'bridePhoto')" />
+            </label>
+            <label class="border border-dashed border-[#C49B90] rounded-xl p-2 text-center cursor-pointer bg-white hover:bg-blush/15">
+              Upload Foto Aufa (opsional)
+              <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'groomPhoto')" />
+            </label>
+          </div>
+
+          <div class="flex gap-2.5 pt-2">
+            <button type="button" onclick="saveEditedConfig()" class="btn-rosegold flex-1 rounded-full py-2.5 text-[13px] font-semibold cursor-pointer">
+              Simpan Perubahan
+            </button>
+            <button type="button" onclick="resetDefaultConfig()" class="btn-outline-rg rounded-full px-4 py-2.5 text-[12px] font-semibold cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 3: EXPORT -->
+        <div id="tab-export" class="admin-tab-panel hidden space-y-4">
+          <div class="rounded-2xl bg-ivory border border-[#C49B90]/50 p-4 space-y-2">
+            <h4 class="font-serif text-[19px] font-semibold text-rosegold-dark">Cara Upload &amp; Kirim ke Tamu</h4>
+            <ol class="list-decimal list-inside space-y-1.5 text-[12px] text-ink leading-relaxed">
+              <li>Lengkapi data acara di tab <strong>2. Edit Data</strong> lalu klik <strong>Simpan Perubahan</strong>.</li>
+              <li>Klik tombol <strong>Download file index.html</strong> di bawah ini.</li>
+              <li>Unggah file ke repository GitHub Pages Anda (<strong>Add file &rarr; Upload files</strong>), Netlify Drop, atau Vercel.</li>
+              <li>Gunakan tab <strong>1. Link Tamu</strong> untuk membuat tautan khusus setiap tamu &amp; kirim via WhatsApp.</li>
+            </ol>
+          </div>
+          <button type="button" onclick="exportStandaloneHtml()" class="btn-rosegold w-full rounded-full py-3.5 text-[13px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Download file index.html</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Custom Audio Element -->
+  <audio id="customAudioPlayer" loop class="hidden"></audio>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 -translate-y-24 opacity-0 z-[100] pointer-events-none px-5 py-2.5 rounded-full bg-[#5E504B] text-cream text-[12px] font-medium shadow-xl whitespace-nowrap">
+    Berhasil disalin!
+  </div>
+
+  <script>
+    /* ============================================================
+       1. CENTRAL INVITATION CONFIGURATION
+    ============================================================ */
+    var DEFAULT_INVITATION_CONFIG = {
+      brideNick: "Icha",
+      brideFull: "Laily Saala Putri",
+      brideParents: "Putri dari Bapak Sunaryo & Ibu Mutiah",
+      brideIg: "",
+      groomNick: "Aufa",
+      groomFull: "Muhammad Inamul Aufa",
+      groomParents: "Bin Bapak Sudar & Ibu Kustini",
+      groomIg: "",
+      dateISO: "2027-05-08T08:00:00+07:00",
+      dateDisplay: "Sabtu, 8 Mei 2027",
+      akadTime: "Pukul 08.00 – 10.00 WIB",
+      akadVenue: "[Nama Masjid / Lokasi Akad]",
+      akadAddress: "[Alamat Lengkap Lokasi Akad Nikah, Kota]",
+      akadMaps: "https://maps.google.com/?q=Kediri",
+      resepsiTime: "Pukul 11.00 – 14.00 WIB",
+      resepsiVenue: "[Nama Gedung / Kediaman Resepsi]",
+      resepsiAddress: "[Alamat Lengkap Lokasi Resepsi, Kota]",
+      resepsiMaps: "https://maps.google.com/?q=Kediri",
+      hostWa: "6281234567890",
+      banks: [
+        { bank: "BCA", number: "1234 5678 9012", name: "a.n. Laily Saala Putri" },
+        { bank: "Mandiri", number: "9876 5432 1098", name: "a.n. Muhammad Inamul Aufa" }
+      ],
+      giftAddress: "Penerima: Laily Saala Putri & Muhammad Inamul Aufa — [Alamat Lengkap Pengiriman Kado, No. HP]",
+      musicUrl: "",
+      bridePhoto: "",
+      groomPhoto: ""
+    };
+
+    var STORAGE_KEY_CONFIG = "icha_aufa_wedding_v2";
+    var STORAGE_KEY_WISHES = "icha_aufa_wishes_v2";
+
+    var INVITATION_CONFIG = loadConfig();
+
+    function cloneDefaultConfig() {
+      return JSON.parse(JSON.stringify(DEFAULT_INVITATION_CONFIG));
+    }
+
+    function loadConfig() {
+      try {
+        var saved = localStorage.getItem(STORAGE_KEY_CONFIG);
+        if (saved) {
+          var parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === "object") {
+            var merged = Object.assign({}, cloneDefaultConfig(), parsed);
+            if (!Array.isArray(merged.banks) || merged.banks.length === 0) {
+              merged.banks = cloneDefaultConfig().banks;
+            }
+            return merged;
+          }
+        }
+      } catch (e) {}
+      return cloneDefaultConfig();
+    }
+
+    /* ============================================================
+       2. READ DYNAMIC GUEST NAME FROM URL (?to=... or ?kepada=...)
+    ============================================================ */
+    function getGuestNameFromURL() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var raw = params.get("to") || params.get("kepada") || "";
+        if (!raw) return "";
+        return decodeURIComponent(raw.replace(/\+/g, " ")).trim();
+      } catch (e) {
+        return "";
+      }
+    }
+
+    var urlGuestName = getGuestNameFromURL();
+
+    /* ============================================================
+       3. RENDER INVITATION DATA
+    ============================================================ */
+    function renderInvitation() {
+      var c = INVITATION_CONFIG;
+      var coupleShort = c.brideNick + " & " + c.groomNick;
+      var coupleFull = c.brideFull + " & " + c.groomFull;
+
+      setText("coverBrideNick", c.brideNick);
+      setText("coverGroomNick", c.groomNick);
+      setText("coverDateText", c.dateDisplay);
+      setText("coverGuestName", urlGuestName || "Tamu Undangan");
+
+      setText("heroBrideNick", c.brideNick);
+      setText("heroGroomNick", c.groomNick);
+      setText("heroDateText", c.dateDisplay);
+
+      setText("footerCoupleText", coupleShort);
+      setText("footerFullNames", coupleFull);
+
+      var gcalEl = document.getElementById("gcalLinkBtn");
+      if (gcalEl) {
+        gcalEl.href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text="
+          + encodeURIComponent("Pernikahan " + coupleFull)
+          + "&dates=20270508T010000Z/20270508T070000Z&details="
+          + encodeURIComponent("Akad Nikah & Resepsi Pernikahan " + coupleFull)
+          + "&location=" + encodeURIComponent(c.resepsiVenue + ", " + c.resepsiAddress);
+      }
+
+      setText("brideFullName", c.brideFull);
+      setText("brideParents", c.brideParents);
+      var brideIgEl = document.getElementById("brideIgLink");
+      if (brideIgEl) {
+        if (c.brideIg && c.brideIg.trim()) {
+          brideIgEl.classList.remove("hidden");
+          setText("brideIgHandle", c.brideIg);
+          brideIgEl.href = "https://instagram.com/" + c.brideIg.replace("@", "").trim();
+        } else {
+          brideIgEl.classList.add("hidden");
+        }
+      }
+
+      setText("groomFullName", c.groomFull);
+      setText("groomParents", c.groomParents);
+      var groomIgEl = document.getElementById("groomIgLink");
+      if (groomIgEl) {
+        if (c.groomIg && c.groomIg.trim()) {
+          groomIgEl.classList.remove("hidden");
+          setText("groomIgHandle", c.groomIg);
+          groomIgEl.href = "https://instagram.com/" + c.groomIg.replace("@", "").trim();
+        } else {
+          groomIgEl.classList.add("hidden");
+        }
+      }
+
+      var bridePhotoEl = document.getElementById("bridePhotoContainer");
+      if (bridePhotoEl) {
+        if (c.bridePhoto) {
+          bridePhotoEl.classList.remove("hidden");
+          bridePhotoEl.innerHTML = '<img src="' + c.bridePhoto + '" alt="' + escapeHtml(c.brideFull) + '" class="w-full h-full object-cover" />';
+        } else {
+          bridePhotoEl.classList.add("hidden");
+          bridePhotoEl.innerHTML = "";
+        }
+      }
+
+      var groomPhotoEl = document.getElementById("groomPhotoContainer");
+      if (groomPhotoEl) {
+        if (c.groomPhoto) {
+          groomPhotoEl.classList.remove("hidden");
+          groomPhotoEl.innerHTML = '<img src="' + c.groomPhoto + '" alt="' + escapeHtml(c.groomFull) + '" class="w-full h-full object-cover" />';
+        } else {
+          groomPhotoEl.classList.add("hidden");
+          groomPhotoEl.innerHTML = "";
+        }
+      }
+
+      setText("akadDateText", c.dateDisplay);
+      setText("akadTimeText", c.akadTime);
+      setText("akadVenueText", c.akadVenue);
+      setText("akadAddressText", c.akadAddress);
+      var akadMaps = document.getElementById("akadMapsLink");
+      if (akadMaps) akadMaps.href = c.akadMaps || "https://maps.google.com/?q=Kediri";
+
+      setText("resepsiDateText", c.dateDisplay);
+      setText("resepsiTimeText", c.resepsiTime);
+      setText("resepsiVenueText", c.resepsiVenue);
+      setText("resepsiAddressText", c.resepsiAddress);
+      var resepsiMaps = document.getElementById("resepsiMapsLink");
+      if (resepsiMaps) resepsiMaps.href = c.resepsiMaps || "https://maps.google.com/?q=Kediri";
+
+      var bankBox = document.getElementById("bankCardsContainer");
+      if (bankBox) {
+        bankBox.innerHTML = c.banks.map(function (b) {
+          var numClean = String(b.number || "").replace(/\s+/g, "");
+          return ''
+            + '<div class="rounded-2xl border border-[#C49B90]/50 bg-gradient-to-br from-[#FFFDFB] via-[#FAF5F0] to-[#F3EBE6] p-5 shadow-sm transition-transform duration-300 hover:-translate-y-0.5">'
+            + '  <div class="flex items-center justify-between mb-3">'
+            + '    <span class="font-serif text-[20px] font-bold text-rosegold-dark tracking-wide">' + escapeHtml(b.bank) + '</span>'
+            + '    <svg class="w-7 h-5 text-rosegold-light/80" viewBox="0 0 28 20" fill="none">'
+            + '      <rect x="0.5" y="0.5" width="27" height="19" rx="3" stroke="currentColor" />'
+            + '      <line x1="0" y1="7" x2="28" y2="7" stroke="currentColor" opacity="0.5" />'
+            + '      <line x1="9" y1="0" x2="9" y2="20" stroke="currentColor" opacity="0.5" />'
+            + '    </svg>'
+            + '  </div>'
+            + '  <p class="font-mono text-[17px] tracking-wider text-ink font-semibold mb-0.5">' + escapeHtml(b.number) + '</p>'
+            + '  <p class="text-[12px] text-ink-muted mb-3.5">' + escapeHtml(b.name) + '</p>'
+            + '  <button type="button" onclick="copyText(\'' + escapeAttr(numClean) + '\', \'Nomor rekening ' + escapeAttr(b.bank) + ' berhasil disalin!\')" '
+            + '    class="btn-outline-rg w-full rounded-xl py-2 text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer">'
+            + '    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">'
+            + '      <rect x="9" y="9" width="13" height="13" rx="2" />'
+            + '      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />'
+            + '    </svg>'
+            + '    <span>Salin Nomor Rekening</span>'
+            + '  </button>'
+            + '</div>';
+        }).join("");
+      }
+
+      setText("giftAddressText", c.giftAddress);
+
+      var rsvpNameInput = document.getElementById("rsvpName");
+      if (urlGuestName && rsvpNameInput && !rsvpNameInput.value) {
+        rsvpNameInput.value = urlGuestName;
+      }
+
+      initScrollReveal();
+    }
+
+    function setText(id, value) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+
+    /* ============================================================
+       4. MUSIC (CUSTOM MP3 OR BUILT-IN SOFT MUSIC-BOX)
+    ============================================================ */
+    var audioCtx = null;
+    var musicInterval = null;
+    var isMusicPlaying = false;
+
+    function playNote(freq, time, duration, volume) {
+      if (!audioCtx) return;
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, time);
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.exponentialRampToValueAtTime(volume || 0.032, time + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(time);
+      osc.stop(time + duration + 0.05);
+    }
+
+    function startRomanticMusic() {
+      var customEl = document.getElementById("customAudioPlayer");
+      var btn = document.getElementById("musicToggleBtn");
+      if (INVITATION_CONFIG.musicUrl && INVITATION_CONFIG.musicUrl.trim() && customEl) {
+        try {
+          if (customEl.src !== INVITATION_CONFIG.musicUrl.trim()) {
+            customEl.src = INVITATION_CONFIG.musicUrl.trim();
+          }
+          var p = customEl.play();
+          if (p && typeof p.then === "function") {
+            p.then(function () {
+              isMusicPlaying = true;
+              if (btn) btn.classList.add("spin-playing");
+            }).catch(function () {});
+          }
+        } catch (e) {}
+        return;
+      }
+      try {
+        var AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        if (isMusicPlaying) return;
+        var chords = [
+          [261.63, 329.63, 392.00, 523.25],
+          [196.00, 246.94, 293.66, 392.00],
+          [220.00, 261.63, 329.63, 440.00],
+          [164.81, 196.00, 246.94, 329.63],
+          [174.61, 220.00, 261.63, 349.23],
+          [261.63, 329.63, 392.00, 523.25],
+          [174.61, 220.00, 261.63, 349.23],
+          [196.00, 246.94, 293.66, 392.00]
+        ];
+        var step = 0;
+        var scheduleChord = function () {
+          if (!audioCtx) return;
+          var now = audioCtx.currentTime;
+          chords[step % chords.length].forEach(function (f, idx) {
+            playNote(f, now + idx * 0.42, 2.2, idx === 3 ? 0.032 : 0.025);
+          });
+          step++;
+        };
+        scheduleChord();
+        musicInterval = setInterval(scheduleChord, 2200);
+        isMusicPlaying = true;
+        if (btn) btn.classList.add("spin-playing");
+      } catch (e) {}
+    }
+
+    function stopRomanticMusic() {
+      var customEl = document.getElementById("customAudioPlayer");
+      if (customEl) { try { customEl.pause(); } catch (e) {} }
+      if (musicInterval) clearInterval(musicInterval);
+      musicInterval = null;
+      isMusicPlaying = false;
+      var btn = document.getElementById("musicToggleBtn");
+      if (btn) btn.classList.remove("spin-playing");
+    }
+
+    var musicBtn = document.getElementById("musicToggleBtn");
+    if (musicBtn) {
+      musicBtn.addEventListener("click", function () {
+        if (isMusicPlaying) stopRomanticMusic();
+        else startRomanticMusic();
+      });
+    }
+
+    /* ============================================================
+       5. OPEN CALLBACK, FALLING PETALS & SPARKLES
+    ============================================================ */
+    window.onInvitationOpened = function () {
+      try { startRomanticMusic(); } catch (e) {}
+      setTimeout(function () {
+        var home = document.getElementById("home");
+        if (home) home.classList.add("hero-ready");
+        initScrollReveal();
+        handleScrollEffects();
+      }, 180);
+    };
+
+    function populatePetalsAndSparkles(container, petalCount, sparkleCount) {
+      if (!container) return;
+      var colors = [
+        "rgba(248, 207, 212, 0.85)", // blush pink
+        "rgba(242, 182, 190, 0.78)", // rose blush
+        "rgba(255, 253, 248, 0.92)", // ivory white
+        "rgba(183, 206, 226, 0.78)", // dusty blue
+        "rgba(200, 222, 214, 0.78)"  // soft sage
+      ];
+
+      for (var i = 0; i < petalCount; i++) {
+        var p = document.createElement("span");
+        p.className = "petal-fall";
+        var size = 10 + Math.random() * 11;
+        var color = colors[i % colors.length];
+        var sway = (Math.random() * 54 + 18) * (Math.random() > 0.5 ? 1 : -1);
+        p.style.left = (4 + Math.random() * 90).toFixed(1) + "%";
+        p.style.width = size.toFixed(1) + "px";
+        p.style.height = (size * 1.25).toFixed(1) + "px";
+        p.style.setProperty("--p-sway", sway.toFixed(1) + "px");
+        p.style.setProperty("--p-opacity", (0.52 + Math.random() * 0.34).toFixed(2));
+        p.style.setProperty("--p-static-top", (8 + Math.random() * 82).toFixed(1) + "%");
+        p.style.animationDuration = (9 + Math.random() * 9).toFixed(2) + "s";
+        p.style.animationDelay = (-Math.random() * 14).toFixed(2) + "s";
+        p.innerHTML = '<svg viewBox="0 0 20 26" width="100%" height="100%" fill="' + color + '"><path d="M10 1C4 6 1 13 3 19c1.5 4.2 5 6 7 6s5.5-1.8 7-6c2-6-1-13-7-18z"/></svg>';
+        container.appendChild(p);
+      }
+
+      for (var j = 0; j < sparkleCount; j++) {
+        var el = document.createElement("span");
+        el.className = "sparkle-dot";
+        var dotSize = 5 + Math.random() * 7;
+        var topPos = (12 + Math.random() * 80).toFixed(1) + "%";
+        el.style.width = dotSize.toFixed(1) + "px";
+        el.style.height = dotSize.toFixed(1) + "px";
+        el.style.left = (5 + Math.random() * 90).toFixed(1) + "%";
+        el.style.top = topPos;
+        el.style.setProperty("--p-static-top", topPos);
+        el.style.animationDuration = (6 + Math.random() * 8).toFixed(2) + "s";
+        el.style.animationDelay = (-Math.random() * 10).toFixed(2) + "s";
+        container.appendChild(el);
+      }
+    }
+
+    /* ============================================================
+       6. COUNTDOWN (WITH TICK ANIMATION) & CALENDAR (.ics)
+    ============================================================ */
+    var prevCountdown = { d: "", h: "", m: "", s: "" };
+
+    function setCountdownValue(id, key, val) {
+      if (prevCountdown[key] === val) return;
+      prevCountdown[key] = val;
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = val;
+      el.classList.remove("cd-tick");
+      void el.offsetWidth;
+      el.classList.add("cd-tick");
+    }
+
+    function pad2(n) {
+      return n < 10 ? "0" + n : String(n);
+    }
+
+    function updateCountdown() {
+      var target = new Date(INVITATION_CONFIG.dateISO).getTime();
+      var diff = Math.max(0, target - Date.now());
+      var days = Math.floor(diff / 86400000); diff -= days * 86400000;
+      var hours = Math.floor(diff / 3600000); diff -= hours * 3600000;
+      var mins = Math.floor(diff / 60000); diff -= mins * 60000;
+      var secs = Math.floor(diff / 1000);
+
+      setCountdownValue("cdDays", "d", pad2(days));
+      setCountdownValue("cdHours", "h", pad2(hours));
+      setCountdownValue("cdMinutes", "m", pad2(mins));
+      setCountdownValue("cdSeconds", "s", pad2(secs));
+    }
+    setInterval(updateCountdown, 1000);
+
+    var saveCalBtn = document.getElementById("saveCalendarBtn");
+    if (saveCalBtn) {
+      saveCalBtn.addEventListener("click", function () {
+        var c = INVITATION_CONFIG;
+        var ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Icha & Aufa Wedding//ID",
+          "BEGIN:VEVENT",
+          "DTSTART:20270508T010000Z",
+          "DTEND:20270508T070000Z",
+          "SUMMARY:Pernikahan " + c.brideFull + " & " + c.groomFull,
+          "DESCRIPTION:Akad Nikah & Resepsi Pernikahan " + c.brideFull + " (" + c.brideNick + ") & " + c.groomFull + " (" + c.groomNick + ").",
+          "LOCATION:" + c.resepsiVenue + ", " + c.resepsiAddress,
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+        var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "Pernikahan-" + c.brideNick + "-" + c.groomNick + ".ics";
+        a.click();
+        showToast("File kalender (.ics) berhasil diunduh!");
+      });
+    }
+
+    /* ============================================================
+       7. RSVP & GUESTBOOK
+    ============================================================ */
+    var DEFAULT_WISHES = [
+      {
+        name: "Rina & Dimas",
+        status: "Hadir",
+        pax: 2,
+        message: "MasyaAllah, selamat ya Icha & Aufa! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah. InsyaAllah kami hadir.",
+        time: "Baru saja"
+      },
+      {
+        name: "Nadia Putri",
+        status: "Hadir",
+        pax: 1,
+        message: "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fii khair. Lancar terus sampai hari H!",
+        time: "2 jam lalu"
+      }
+    ];
+
+    function loadWishes() {
+      try {
+        var saved = localStorage.getItem(STORAGE_KEY_WISHES);
+        if (saved) {
+          var parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_WISHES.slice();
+    }
+
+    function renderWishes(highlightFirst) {
+      var wishes = loadWishes();
+      setText("countHadir", wishes.filter(function (w) { return w.status === "Hadir"; }).length);
+      setText("countTidak", wishes.filter(function (w) { return w.status === "Tidak Hadir"; }).length);
+      setText("countRagu", wishes.filter(function (w) { return w.status === "Masih Ragu"; }).length);
+
+      var listEl = document.getElementById("wishesList");
+      if (!listEl) return;
+      listEl.innerHTML = wishes.map(function (w, idx) {
+        var initial = String(w.name || "T").trim().charAt(0).toUpperCase();
+        var badgeCls =
+          w.status === "Hadir" ? "bg-sage/75 text-[#4C7A68]" :
+          w.status === "Tidak Hadir" ? "bg-blush/65 text-[#A35E66]" :
+          "bg-skywash/70 text-[#5A7B99]";
+        var animCls = highlightFirst && idx === 0 ? "wish-new" : "";
+        return ''
+          + '<div class="wc-card p-4 flex gap-3 items-start rounded-2xl ' + animCls + '">'
+          + '  <div class="w-9 h-9 shrink-0 rounded-full bg-gradient-to-br from-[#F8CFD4] to-[#CFE0EE] text-ink font-serif font-bold text-[15px] flex items-center justify-center shadow-sm">'
+          +      escapeHtml(initial)
+          + '  </div>'
+          + '  <div class="flex-1 min-w-0">'
+          + '    <div class="flex items-center justify-between gap-2 mb-1">'
+          + '      <span class="font-semibold text-[12.5px] text-ink truncate">' + escapeHtml(w.name) + '</span>'
+          + '      <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full ' + badgeCls + '">' + escapeHtml(w.status) + '</span>'
+          + '    </div>'
+          + '    <p class="text-[12px] text-ink-muted leading-relaxed mb-1.5">' + escapeHtml(w.message) + '</p>'
+          + '    <span class="text-[10px] text-ink-muted/75">' + escapeHtml(w.time) + '</span>'
+          + '  </div>'
+          + '</div>';
+      }).join("");
+    }
+
+    var rsvpForm = document.getElementById("rsvpForm");
+    if (rsvpForm) {
+      rsvpForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = document.getElementById("rsvpName").value.trim();
+        var status = document.getElementById("rsvpStatus").value;
+        var pax = document.getElementById("rsvpPax").value;
+        var message = document.getElementById("rsvpMessage").value.trim();
+        if (!name || !message) return;
+
+        var wishes = loadWishes();
+        wishes.unshift({ name: name, status: status, pax: pax, message: message, time: "Baru saja" });
+        try { localStorage.setItem(STORAGE_KEY_WISHES, JSON.stringify(wishes)); } catch (err) {}
+        renderWishes(true);
+        document.getElementById("rsvpMessage").value = "";
+        showToast("Terima kasih! Ucapan & RSVP Anda telah tersimpan.");
+      });
+    }
+
+    var rsvpWaBtn = document.getElementById("rsvpWaBtn");
+    if (rsvpWaBtn) {
+      rsvpWaBtn.addEventListener("click", function () {
+        var c = INVITATION_CONFIG;
+        var name = document.getElementById("rsvpName").value.trim() || urlGuestName || "Tamu Undangan";
+        var status = document.getElementById("rsvpStatus").value;
+        var pax = document.getElementById("rsvpPax").value;
+        var message = document.getElementById("rsvpMessage").value.trim();
+        var text = "Halo " + c.brideNick + " & " + c.groomNick + ", saya *" + name + "* ingin konfirmasi kehadiran:\n"
+          + "- Status: *" + status + "*\n"
+          + "- Jumlah Tamu: *" + pax + " Orang*\n"
+          + (message ? '- Ucapan: "' + message + '"' : "");
+        var waNum = String(c.hostWa || "").replace(/[^0-9]/g, "");
+        window.open("https://wa.me/" + waNum + "?text=" + encodeURIComponent(text), "_blank");
+      });
+    }
+
+    var toggleGiftBtn = document.getElementById("toggleGiftBtn");
+    if (toggleGiftBtn) {
+      toggleGiftBtn.addEventListener("click", function () {
+        var gc = document.getElementById("giftContent");
+        if (gc) gc.classList.toggle("is-collapsed");
+      });
+    }
+
+    /* ============================================================
+       8. ADMIN PANEL (LINK TAMU, EDIT DATA, EXPORT)
+    ============================================================ */
+    function openAdminModal() {
+      var c = INVITATION_CONFIG;
+      document.getElementById("adminModal").classList.remove("hidden");
+
+      var currentBase = (window.location.origin === "null" || !window.location.origin)
+        ? "https://alaufa99.github.io/undanganichadanaufa/"
+        : (window.location.origin + window.location.pathname);
+      document.getElementById("genBaseUrl").value = currentBase;
+
+      var waTplEl = document.getElementById("genWaTemplate");
+      if (!waTplEl.value) {
+        waTplEl.value = "Assalamu'alaikum Wr. Wb.\n"
+          + "Kepada Yth. Bapak/Ibu/Saudara/i *{nama}*\n\n"
+          + "Tanpa mengurangi rasa hormat, kami mengundang Anda untuk menghadiri acara pernikahan kami:\n"
+          + "*" + c.brideNick + " & " + c.groomNick + "*\n"
+          + "(" + c.brideFull + " & " + c.groomFull + ")\n"
+          + c.dateDisplay + "\n\n"
+          + "Berikut tautan undangan digital kami:\n"
+          + "{link}\n\n"
+          + "Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n"
+          + "Wassalamu'alaikum Wr. Wb.";
+      }
+
+      document.getElementById("edBrideNick").value = c.brideNick;
+      document.getElementById("edGroomNick").value = c.groomNick;
+      document.getElementById("edBrideFull").value = c.brideFull;
+      document.getElementById("edBrideParents").value = c.brideParents;
+      document.getElementById("edBrideIg").value = c.brideIg || "";
+      document.getElementById("edGroomFull").value = c.groomFull;
+      document.getElementById("edGroomParents").value = c.groomParents;
+      document.getElementById("edGroomIg").value = c.groomIg || "";
+      document.getElementById("edDateDisplay").value = c.dateDisplay;
+      document.getElementById("edHostWa").value = c.hostWa;
+      document.getElementById("edAkadTime").value = c.akadTime;
+      document.getElementById("edAkadVenue").value = c.akadVenue;
+      document.getElementById("edAkadAddress").value = c.akadAddress;
+      document.getElementById("edAkadMaps").value = c.akadMaps;
+      document.getElementById("edResepsiTime").value = c.resepsiTime;
+      document.getElementById("edResepsiVenue").value = c.resepsiVenue;
+      document.getElementById("edResepsiAddress").value = c.resepsiAddress;
+      document.getElementById("edResepsiMaps").value = c.resepsiMaps;
+      document.getElementById("edBank1Name").value = (c.banks[0] && c.banks[0].bank) || "";
+      document.getElementById("edBank1Num").value = (c.banks[0] && c.banks[0].number) || "";
+      document.getElementById("edBank1Owner").value = (c.banks[0] && c.banks[0].name) || "";
+      document.getElementById("edBank2Name").value = (c.banks[1] && c.banks[1].bank) || "";
+      document.getElementById("edBank2Num").value = (c.banks[1] && c.banks[1].number) || "";
+      document.getElementById("edBank2Owner").value = (c.banks[1] && c.banks[1].name) || "";
+      document.getElementById("edGiftAddress").value = c.giftAddress;
+      document.getElementById("edMusicUrl").value = c.musicUrl || "";
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.add("hidden");
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll(".admin-tab"), function (btn) {
+      btn.addEventListener("click", function () {
+        var target = btn.getAttribute("data-tab");
+        Array.prototype.forEach.call(document.querySelectorAll(".admin-tab"), function (b) {
+          b.classList.remove("text-rosegold-dark", "border-rosegold-dark");
+          b.classList.add("text-ink-muted", "border-transparent");
+        });
+        btn.classList.add("text-rosegold-dark", "border-rosegold-dark");
+        btn.classList.remove("text-ink-muted", "border-transparent");
+        Array.prototype.forEach.call(document.querySelectorAll(".admin-tab-panel"), function (p) {
+          p.classList.add("hidden");
+        });
+        document.getElementById("tab-" + target).classList.remove("hidden");
+      });
+    });
+
+    function generateGuestLinks() {
+      var base = document.getElementById("genBaseUrl").value.trim().split("?")[0];
+      var names = document.getElementById("genGuestInput").value.split("\n").map(function (n) { return n.trim(); }).filter(Boolean);
+      var tpl = document.getElementById("genWaTemplate").value;
+      if (!names.length) { showToast("Masukkan minimal 1 nama tamu."); return; }
+
+      document.getElementById("genResults").innerHTML = names.map(function (name) {
+        var encoded = encodeURIComponent(name).replace(/%20/g, "+");
+        var link = base + "?to=" + encoded;
+        var waMsg = tpl.replace(/\{nama\}/g, name).replace(/\{link\}/g, link);
+        var waUrl = "https://wa.me/?text=" + encodeURIComponent(waMsg);
+        return ''
+          + '<div class="rounded-xl border border-[#C49B90]/45 bg-white p-3 space-y-2">'
+          + '  <div class="font-semibold text-[12.5px] text-ink">' + escapeHtml(name) + '</div>'
+          + '  <div class="text-[11px] text-ink-muted break-all bg-ivory px-2.5 py-1.5 rounded-lg">' + escapeHtml(link) + '</div>'
+          + '  <div class="flex gap-2">'
+          + '    <button type="button" onclick="copyText(\'' + escapeAttr(link) + '\', \'Link untuk ' + escapeAttr(name) + ' disalin!\')" class="btn-outline-rg flex-1 rounded-lg py-1.5 text-[11px] font-semibold cursor-pointer">Salin Link</button>'
+          + '    <a href="' + escapeAttr(link) + '" target="_blank" class="btn-outline-rg flex-1 rounded-lg py-1.5 text-[11px] font-semibold text-center">Preview</a>'
+          + '    <a href="' + waUrl + '" target="_blank" class="btn-rosegold flex-1 rounded-lg py-1.5 text-[11px] font-semibold text-center">Kirim WA</a>'
+          + '  </div>'
+          + '</div>';
+      }).join("");
+    }
+
+    function saveEditedConfig() {
+      var c = INVITATION_CONFIG;
+      c.brideNick = document.getElementById("edBrideNick").value.trim() || "Icha";
+      c.groomNick = document.getElementById("edGroomNick").value.trim() || "Aufa";
+      c.brideFull = document.getElementById("edBrideFull").value.trim();
+      c.brideParents = document.getElementById("edBrideParents").value.trim();
+      c.brideIg = document.getElementById("edBrideIg").value.trim();
+      c.groomFull = document.getElementById("edGroomFull").value.trim();
+      c.groomParents = document.getElementById("edGroomParents").value.trim();
+      c.groomIg = document.getElementById("edGroomIg").value.trim();
+      c.dateDisplay = document.getElementById("edDateDisplay").value.trim();
+      c.hostWa = document.getElementById("edHostWa").value.trim();
+      c.akadTime = document.getElementById("edAkadTime").value.trim();
+      c.akadVenue = document.getElementById("edAkadVenue").value.trim();
+      c.akadAddress = document.getElementById("edAkadAddress").value.trim();
+      c.akadMaps = document.getElementById("edAkadMaps").value.trim();
+      c.resepsiTime = document.getElementById("edResepsiTime").value.trim();
+      c.resepsiVenue = document.getElementById("edResepsiVenue").value.trim();
+      c.resepsiAddress = document.getElementById("edResepsiAddress").value.trim();
+      c.resepsiMaps = document.getElementById("edResepsiMaps").value.trim();
+      c.banks[0] = {
+        bank: document.getElementById("edBank1Name").value.trim(),
+        number: document.getElementById("edBank1Num").value.trim(),
+        name: document.getElementById("edBank1Owner").value.trim()
+      };
+      c.banks[1] = {
+        bank: document.getElementById("edBank2Name").value.trim(),
+        number: document.getElementById("edBank2Num").value.trim(),
+        name: document.getElementById("edBank2Owner").value.trim()
+      };
+      c.giftAddress = document.getElementById("edGiftAddress").value.trim();
+      c.musicUrl = document.getElementById("edMusicUrl").value.trim();
+
+      try { localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(c)); } catch (e) {}
+      renderInvitation();
+      showToast("Perubahan berhasil disimpan!");
+    }
+
+    function resetDefaultConfig() {
+      try { localStorage.removeItem(STORAGE_KEY_CONFIG); } catch (e) {}
+      INVITATION_CONFIG = cloneDefaultConfig();
+      renderInvitation();
+      openAdminModal();
+      showToast("Data dikembalikan ke default.");
+    }
+
+    function handleImageUpload(event, field) {
+      var file = event.target.files && event.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        INVITATION_CONFIG[field] = e.target.result;
+        try { localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(INVITATION_CONFIG)); } catch (err) {}
+        renderInvitation();
+        showToast("Foto berhasil dipasang!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function exportStandaloneHtml() {
+      var htmlDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML.replace(
+        /var DEFAULT_INVITATION_CONFIG = \{[\s\S]*?\n    \};/,
+        "var DEFAULT_INVITATION_CONFIG = " + JSON.stringify(INVITATION_CONFIG, null, 2) + ";"
+      );
+      var blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      showToast("File index.html siap upload berhasil diunduh!");
+    }
+
+    /* ============================================================
+       9. UTILITIES, SCROLL REVEAL & PARALLAX
+    ============================================================ */
+    function copyText(text, successMsg) {
+      var msg = successMsg || "Berhasil disalin!";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { showToast(msg); }).catch(function () { fallbackCopy(text, msg); });
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+    function fallbackCopy(text, successMsg) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(successMsg); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    var toastTimer = null;
+    function showToast(msg) {
+      var el = document.getElementById("toastBox");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("-translate-y-24", "opacity-0");
+      el.classList.add("translate-y-0", "opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.classList.add("-translate-y-24", "opacity-0");
+        el.classList.remove("translate-y-0", "opacity-100");
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      var map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+      return String(str === null || str === undefined ? "" : str).replace(/[&<>"']/g, function (m) { return map[m]; });
+    }
+    function escapeAttr(str) {
+      return String(str === null || str === undefined ? "" : str).replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    var revealObserver = null;
+    function initScrollReveal() {
+      var targets = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        Array.prototype.forEach.call(targets, function (el) { el.classList.add("in-view"); });
+        return;
+      }
+      if (revealObserver) revealObserver.disconnect();
+      revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      Array.prototype.forEach.call(targets, function (el) { revealObserver.observe(el); });
+    }
+
+    var navSections = ["home", "mempelai", "acara", "gift", "rsvp"];
+    var heroTopSvg = document.getElementById("heroParallaxTop");
+    var heroBottomSvg = document.getElementById("heroParallaxBottom");
+    var heroContentEl = document.getElementById("heroContent");
+    var progressBar = document.getElementById("scrollProgressBar");
+    var scrollTicking = false;
+
+    function handleScrollEffects() {
+      var y = window.scrollY || window.pageYOffset || 0;
+      var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+      if (progressBar) {
+        progressBar.style.width = Math.min(100, (y / maxScroll) * 100).toFixed(2) + "%";
+      }
+
+      if (y < window.innerHeight * 1.15) {
+        if (heroTopSvg) heroTopSvg.style.transform = "translate3d(0," + (y * 0.22).toFixed(1) + "px,0)";
+        if (heroBottomSvg) heroBottomSvg.style.transform = "translate3d(0," + (y * -0.1).toFixed(1) + "px,0)";
+        if (heroContentEl) heroContentEl.style.transform = "translate3d(0," + (y * 0.08).toFixed(1) + "px,0)";
+      }
+
+      var scrollPos = y + window.innerHeight * 0.35;
+      var current = "home";
+      for (var i = 0; i < navSections.length; i++) {
+        var el = document.getElementById(navSections[i]);
+        if (el && el.offsetTop <= scrollPos) current = navSections[i];
+      }
+      Array.prototype.forEach.call(document.querySelectorAll(".nav-item"), function (a) {
+        a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+      });
+
+      scrollTicking = false;
+    }
+
+    window.addEventListener("scroll", function () {
+      if (!scrollTicking) {
+        if (window.requestAnimationFrame) {
+          window.requestAnimationFrame(handleScrollEffects);
+        } else {
+          handleScrollEffects();
+        }
+        scrollTicking = true;
+      }
+    }, { passive: true });
+
+    // Initialize safely (each call wrapped so zero error can break the page)
+    try { renderInvitation(); } catch (e) {}
+    try { renderWishes(false); } catch (e) {}
+    try { updateCountdown(); } catch (e) {}
+    try { populatePetalsAndSparkles(document.getElementById("coverParticles"), 14, 12); } catch (e) {}
+    try { populatePetalsAndSparkles(document.getElementById("ambientLayer"), 12, 10); } catch (e) {}
+    try { handleScrollEffects(); } catch (e) {}
+  </script>
+</body>
+</html>
