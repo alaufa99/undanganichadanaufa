@@ -72,18 +72,25 @@
       overflow-x: hidden;
     }
 
-    /* Ambient desktop watercolor backdrop */
+    /* Ambient desktop watercolor backdrop with slow breath */
     .desktop-backdrop {
       position: fixed;
-      inset: 0;
+      inset: -4%;
       z-index: 0;
       background:
-        radial-gradient(ellipse 65% 55% at 15% 15%, rgba(248, 207, 212, 0.65), transparent 70%),
-        radial-gradient(ellipse 55% 50% at 85% 12%, rgba(242, 182, 190, 0.52), transparent 68%),
-        radial-gradient(ellipse 60% 50% at 18% 88%, rgba(183, 206, 226, 0.62), transparent 70%),
-        radial-gradient(ellipse 65% 50% at 82% 85%, rgba(214, 230, 224, 0.65), transparent 70%),
+        radial-gradient(ellipse 65% 55% at 15% 15%, rgba(248, 207, 212, 0.68), transparent 70%),
+        radial-gradient(ellipse 55% 50% at 85% 12%, rgba(242, 182, 190, 0.54), transparent 68%),
+        radial-gradient(ellipse 60% 50% at 18% 88%, rgba(183, 206, 226, 0.64), transparent 70%),
+        radial-gradient(ellipse 65% 50% at 82% 85%, rgba(214, 230, 224, 0.68), transparent 70%),
         #F3EEE6;
       pointer-events: none;
+      animation: backdropDrift 18s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes backdropDrift {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.045) translate3d(0, -10px, 0); }
     }
 
     /* Centered Mobile-First Frame */
@@ -111,26 +118,101 @@
       mix-blend-mode: multiply;
     }
 
+    /* Top Scroll Progress Hairline (kept inside 460px frame) */
+    .scroll-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: 3px;
+      z-index: 45;
+      pointer-events: none;
+      background: rgba(196, 155, 144, 0.15);
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #F2B6BE 0%, #B6867C 50%, #A4C2DC 100%);
+      transition: width 0.08s linear;
+    }
+
+    /* Persistent Falling Petals & Sparkles Layer (inside 460px frame) */
+    #ambientLayer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: 100dvh;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* Animated Rose-Gold Gradient Text */
     .text-rosegold-grad {
-      background: var(--rg-grad);
+      background: linear-gradient(115deg, #9E6860 0%, #C9988C 28%, #E7C8BE 48%, #B6867C 68%, #9E6860 100%);
+      background-size: 230% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      animation: rgShimmer 6.5s ease-in-out infinite;
+      padding: 0.06em 0.14em;
+      display: inline-block;
+    }
+    h1.text-rosegold-grad,
+    h2.text-rosegold-grad,
+    p.text-rosegold-grad {
+      display: block;
+    }
+    @keyframes rgShimmer {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 100% center; }
     }
 
+    /* Primary Button with Shimmer Sweep */
     .btn-rosegold {
+      position: relative;
+      overflow: hidden;
       background: var(--rg-grad);
       color: #FFFDFB;
       border: 1px solid rgba(255, 255, 255, 0.42);
       box-shadow: 0 8px 20px -6px rgba(158, 104, 96, 0.42);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, opacity 0.2s ease;
+    }
+    .btn-rosegold::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+      transform: skewX(-18deg);
+      animation: btnShine 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes btnShine {
+      0%, 62% { left: -120%; }
+      100% { left: 170%; }
     }
     .btn-rosegold:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 12px 24px -6px rgba(158, 104, 96, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(158, 104, 96, 0.52);
     }
     .btn-rosegold:active {
-      transform: translateY(0) scale(0.98);
+      transform: translateY(0) scale(0.97);
+    }
+
+    .btn-pulse {
+      animation: softPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 8px 20px -6px rgba(158, 104, 96, 0.42), 0 0 0 0 rgba(210, 166, 153, 0.45); }
+      50% { box-shadow: 0 12px 28px -6px rgba(158, 104, 96, 0.5), 0 0 0 10px rgba(210, 166, 153, 0); }
     }
 
     .btn-outline-rg {
@@ -138,14 +220,15 @@
       color: #9E6860;
       border: 1.2px solid rgba(182, 134, 124, 0.72);
       box-shadow: 0 4px 12px -4px rgba(158, 104, 96, 0.12);
-      transition: all 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .btn-outline-rg:hover {
       background: #FFF9F6;
       border-color: #9E6860;
+      transform: translateY(-1px);
     }
     .btn-outline-rg:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
     .wc-card {
@@ -155,6 +238,7 @@
       border: 1.15px solid rgba(196, 155, 144, 0.45);
       box-shadow: var(--shadow-soft);
       border-radius: 20px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
 
     .guest-card-cover {
@@ -164,6 +248,50 @@
       border: 1.3px solid rgba(196, 155, 144, 0.65);
       border-radius: 16px;
       box-shadow: 0 10px 28px -10px rgba(158, 104, 96, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+      animation: cardFloat 6s ease-in-out infinite;
+    }
+
+    /* Watercolor Wash Drift & Orchid Breeze Sway */
+    .wc-drift-a {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wcDriftA 13s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .wc-drift-b {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wcDriftB 15s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    @keyframes wcDriftA {
+      0% { transform: translate3d(-6px, 0, 0) scale(1); }
+      100% { transform: translate3d(8px, 7px, 0) scale(1.04); }
+    }
+    @keyframes wcDriftB {
+      0% { transform: translate3d(7px, -4px, 0) scale(1.02); }
+      100% { transform: translate3d(-7px, 6px, 0) scale(0.98); }
+    }
+
+    .orchid-sway-a {
+      transform-box: fill-box;
+      transform-origin: 10% 95%;
+      animation: orchidSwayA 6.8s ease-in-out infinite;
+      will-change: transform;
+    }
+    .orchid-sway-b {
+      transform-box: fill-box;
+      transform-origin: 10% 95%;
+      animation: orchidSwayB 7.8s ease-in-out infinite;
+      will-change: transform;
+    }
+    @keyframes orchidSwayA {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(2.6deg) translateY(-3px); }
+    }
+    @keyframes orchidSwayB {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(-2.4deg) translateY(-2px); }
     }
 
     /* Fullscreen Cover / Splash Overlay */
@@ -175,12 +303,14 @@
       justify-content: center;
       align-items: stretch;
       background-color: #EFEAE2;
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 1.05s;
+      will-change: transform, opacity;
     }
     #coverOverlay.is-open {
       opacity: 0;
-      transform: translateY(-100%);
+      transform: translate3d(0, -102%, 0) scale(0.98);
       pointer-events: none;
+      visibility: hidden;
     }
     .cover-inner {
       position: relative;
@@ -196,563 +326,120 @@
       box-shadow: 0 0 60px rgba(125, 110, 104, 0.2);
     }
 
-    /* Soft floating light/petal particles */
-    .petal-particle {
+    /* Cover Stagger Entrance Animations */
+    .cover-enter {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0) scale(0.97);
+      animation: fadeSlideUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.12s; }
+    .delay-2 { animation-delay: 0.28s; }
+    .delay-3 { animation-delay: 0.44s; }
+    .delay-4 { animation-delay: 0.62s; }
+    .delay-5 { animation-delay: 0.8s; }
+
+    @keyframes fadeSlideUp {
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Hero Stagger Entrance (triggered when Cover opens) */
+    .hero-anim {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) scale(0.96);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    #home.hero-ready .hero-anim {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    #home.hero-ready .hero-d1 { transition-delay: 0.15s; }
+    #home.hero-ready .hero-d2 { transition-delay: 0.32s; }
+    #home.hero-ready .hero-d3 { transition-delay: 0.5s; }
+    #home.hero-ready .hero-d4 { transition-delay: 0.66s; }
+    #home.hero-ready .hero-d5 { transition-delay: 0.82s; }
+    #home.hero-ready .hero-d6 { transition-delay: 0.98s; }
+
+    /* Gentle Floating Motion */
+    .float-slow {
+      animation: cardFloat 5.5s ease-in-out infinite;
+    }
+    @keyframes cardFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -6px, 0); }
+    }
+
+    /* Scroll Arrow Bounce */
+    .scroll-cue {
+      animation: bounceCue 2s ease-in-out infinite;
+    }
+    @keyframes bounceCue {
+      0%, 100% { transform: translateY(0); opacity: 0.55; }
+      50% { transform: translateY(7px); opacity: 1; }
+    }
+
+    /* Heartbeat Icon */
+    .heart-beat {
+      animation: heartBeat 2.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.2); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.16); }
+      60% { transform: scale(1); }
+    }
+
+    /* Soft Icon Bob inside Event Cards */
+    .icon-float {
+      animation: iconFloat 4.2s ease-in-out infinite;
+    }
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.04); }
+    }
+
+    /* Countdown Tick Pop */
+    .cd-tick {
+      animation: cdTick 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes cdTick {
+      0% { transform: translateY(-5px) scale(1.16); opacity: 0.55; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    /* Falling Floral Petals & Floating Sparkles */
+    .petal-fall {
+      position: absolute;
+      top: -30px;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: petalFall linear infinite;
+    }
+    @keyframes petalFall {
+      0% {
+        transform: translate3d(0, -10px, 0) rotate(0deg) rotateX(0deg);
+        opacity: 0;
+      }
+      10% { opacity: var(--p-opacity, 0.7); }
+      50% {
+        transform: translate3d(var(--p-sway, 34px), 52dvh, 0) rotate(185deg) rotateX(150deg);
+      }
+      88% { opacity: var(--p-opacity, 0.65); }
+      100% {
+        transform: translate3d(calc(var(--p-sway, 34px) * -0.5), 108dvh, 0) rotate(360deg) rotateX(320deg);
+        opacity: 0;
+      }
+    }
+
+    .sparkle-dot {
       position: absolute;
       border-radius: 9999px;
       pointer-events: none;
-      background: radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(210,166,153,0.3) 60%, transparent 100%);
-      animation: floatDrift linear infinite;
+      background: radial-gradient(circle, rgba(255,255,255,0.96) 0%, rgba(210,166,153,0.4) 55%, transparent 100%);
+      animation: sparkleFloat ease-in-out infinite;
     }
-    @keyframes floatDrift {
-      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.7; }
-      85% { opacity: 0.6; }
-      100% { transform: translateY(-120px) translateX(22px) rotate(120deg); opacity: 0; }
-    }
-
-    /* Music spin animation */
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .spin-playing {
-      animation: spinSlow 6s linear infinite;
-    }
-
-    /* Scroll reveal animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px) scale(0.985);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
-    }
-    .reveal.in-view {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    /* Sticky Bottom Navigation Glass Pill */
-    .bottom-nav {
-      background: rgba(255, 253, 250, 0.9);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(196, 155, 144, 0.45);
-      box-shadow: 0 12px 30px -8px rgba(94, 80, 75, 0.18);
-    }
-    .nav-item.active {
-      color: #9E6860;
-    }
-    .nav-item.active .nav-dot {
-      opacity: 1;
-      transform: scale(1);
-    }
-    .nav-dot {
-      opacity: 0;
-      transform: scale(0);
-      transition: all 0.25s ease;
-    }
-
-    /* Subtle scrollbar */
-    .custom-scroll::-webkit-scrollbar { width: 5px; }
-    .custom-scroll::-webkit-scrollbar-track { background: rgba(196, 155, 144, 0.1); border-radius: 99px; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(196, 155, 144, 0.45); border-radius: 99px; }
-
-    /* Reduced motion accessibility */
-    @media (prefers-reduced-motion: reduce) {
-      .petal-particle, .spin-playing { animation: none !important; }
-      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-      #coverOverlay { transition: opacity 0.2s ease; }
-    }
-
-    body.cover-locked {
-      overflow: hidden;
-      height: 100dvh;
-    }
-
-    #toastBox {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-    }
-  </style>
-</head>
-<body class="cover-locked antialiased selection:bg-blush selection:text-ink">
-
-  <!-- Shared SVG Filters & White Orchid Line-Art -->
-  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
-    <defs>
-      <filter id="watercolor-edge" x="-20%" y="-20%" width="140%" height="140%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="11" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="28" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-      <filter id="watercolor-soft" x="-25%" y="-25%" width="150%" height="150%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="7" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="34" xChannelSelector="R" yChannelSelector="G" />
-        <feGaussianBlur stdDeviation="5" />
-      </filter>
-      <filter id="paper-texture">
-        <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" />
-        <feColorMatrix type="saturate" values="0" />
-      </filter>
-
-      <!-- Delicate White Orchid Line-Art Cluster -->
-      <g id="orchid-cluster-left" fill="none" stroke="rgba(255,255,255,0.9)" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M18,220 C35,175 68,140 120,98 C142,80 165,65 190,46" stroke-width="1.3" opacity="0.85" />
-        <path d="M22,220 C5,180 -6,140 20,104 C44,122 50,164 26,218" stroke-width="1.15" opacity="0.75" />
-        <path d="M55,222 C78,194 115,176 155,170 C138,198 105,216 62,222" stroke-width="1.1" opacity="0.7" />
-        <!-- Large Orchid 1 -->
-        <g transform="translate(88,128) rotate(-14)">
-          <path d="M0,0 C-18,-36 -48,-40 -42,-8 C-38,12 -14,16 0,0Z" stroke-width="1.25" />
-          <path d="M0,0 C18,-36 48,-40 42,-8 C38,12 14,16 0,0Z" stroke-width="1.25" />
-          <path d="M0,0 C-28,6 -42,32 -18,40 C-4,44 0,18 0,0Z" stroke-width="1.2" />
-          <path d="M0,0 C28,6 42,32 18,40 C4,44 0,18 0,0Z" stroke-width="1.2" />
-          <path d="M0,0 C-12,-46 12,-46 0,0Z" stroke-width="1.15" />
-          <path d="M-8,6 C-12,18 0,24 0,16 C0,24 12,18 8,6 C5,-4 -5,-4 -8,6Z" stroke-width="1.1" fill="rgba(255,255,255,0.16)" />
-          <circle cx="0" cy="2" r="2.2" fill="rgba(255,255,255,0.8)" stroke="none" />
-          <path d="M-4,-3 C-16,-14 -26,-16 -32,-10" stroke-width="0.6" opacity="0.6" />
-          <path d="M4,-3 C16,-14 26,-16 32,-10" stroke-width="0.6" opacity="0.6" />
-        </g>
-        <!-- Orchid 2 -->
-        <g transform="translate(36,68) rotate(-32) scale(0.76)">
-          <path d="M0,0 C-16,-32 -42,-34 -36,-6 C-32,10 -12,14 0,0Z" stroke-width="1.35" />
-          <path d="M0,0 C16,-32 42,-34 36,-6 C32,10 12,14 0,0Z" stroke-width="1.35" />
-          <path d="M0,0 C-24,6 -36,28 -14,34 C-2,38 0,14 0,0Z" stroke-width="1.25" />
-          <path d="M0,0 C24,6 36,28 14,34 C2,38 0,14 0,0Z" stroke-width="1.25" />
-          <path d="M0,0 C-10,-38 10,-38 0,0Z" stroke-width="1.2" />
-          <circle cx="0" cy="2" r="2" fill="rgba(255,255,255,0.8)" stroke="none" />
-        </g>
-        <!-- Buds -->
-        <path d="M160,64 C168,52 178,48 182,56 C186,64 172,72 160,64Z" stroke-width="1.15" />
-        <path d="M138,78 C144,64 156,58 160,68 C164,76 150,84 138,78Z" stroke-width="1.15" />
-      </g>
-    </defs>
-  </svg>
-
-  <!-- Desktop Ambient Backdrop -->
-  <div class="desktop-backdrop"></div>
-
-  <!-- Watercolor Paper Grain Overlay -->
-  <svg class="paper-grain" aria-hidden="true">
-    <rect width="100%" height="100%" filter="url(#paper-texture)" />
-  </svg>
-
-  <!-- ============================================================
-       1. FULLSCREEN COVER / SAMPUL PEMBUKA (TANPA BINGKAI & LOGO)
-  ============================================================ -->
-  <div id="coverOverlay" role="dialog" aria-modal="true" aria-label="Sampul Undangan Pernikahan">
-    <div class="cover-inner">
-      <!-- Top Blush Pink Watercolor Wash -->
-      <svg class="absolute top-0 left-0 w-full h-[50%] pointer-events-none" viewBox="0 0 460 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-        <g filter="url(#watercolor-soft)" opacity="0.9">
-          <ellipse cx="60" cy="40" rx="185" ry="135" fill="#F8CFD4" />
-          <ellipse cx="400" cy="30" rx="175" ry="130" fill="#F2B6BE" />
-          <ellipse cx="220" cy="-15" rx="190" ry="105" fill="#FBE4E7" />
-          <ellipse cx="35" cy="180" rx="115" ry="95" fill="#F3BAC3" opacity="0.65" />
-          <ellipse cx="445" cy="165" rx="110" ry="95" fill="#F8CFD4" opacity="0.68" />
-        </g>
-        <g filter="url(#watercolor-edge)" opacity="0.32">
-          <path d="M-20,0 L180,0 C170,70 110,130 50,155 C10,175 -10,120 -20,80 Z" fill="#F3BAC3" />
-          <path d="M480,0 L290,0 C310,65 360,125 420,150 C455,165 475,110 480,70 Z" fill="#F2B6BE" />
-        </g>
-      </svg>
-
-      <!-- Bottom Dusty Blue & Sage Watercolor Wash + White Orchid Line-Art -->
-      <svg class="absolute bottom-0 left-0 w-full h-[46%] pointer-events-none" viewBox="0 0 460 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <g filter="url(#watercolor-soft)" opacity="0.95">
-          <ellipse cx="70" cy="315" rx="195" ry="125" fill="#B7CEE2" />
-          <ellipse cx="390" cy="320" rx="185" ry="130" fill="#CFE0EE" />
-          <ellipse cx="255" cy="355" rx="170" ry="100" fill="#D6E6E0" />
-          <ellipse cx="365" cy="245" rx="100" ry="85" fill="#A4C2DC" opacity="0.5" />
-          <ellipse cx="20" cy="220" rx="95" ry="80" fill="#CFE0EE" opacity="0.55" />
-        </g>
-        <use href="#orchid-cluster-left" x="-12" y="138" />
-        <g transform="translate(472, 130) scale(-1, 1)">
-          <use href="#orchid-cluster-left" x="0" y="0" />
-        </g>
-      </svg>
-
-      <!-- Floating Dust/Light Particles -->
-      <div id="coverParticles" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
-
-      <!-- Clean Stacked Typography — NO Frame, NO Logo -->
-      <div class="relative z-10 w-full px-7 py-10 flex flex-col items-center text-center">
-        <p class="font-serif uppercase tracking-[0.28em] text-[12px] text-rosegold-dark font-medium mb-6">
-          Undangan Pernikahan
-        </p>
-
-        <h1 class="font-script text-rosegold-grad leading-[1.02] select-none mb-5">
-          <span class="block text-[74px] sm:text-[80px]" id="coverBrideNick">Icha</span>
-          <span class="block font-serif italic text-[34px] -my-1.5 text-rosegold/85">&amp;</span>
-          <span class="block text-[74px] sm:text-[80px]" id="coverGroomNick">Aufa</span>
-        </h1>
-
-        <p class="font-serif text-[20px] tracking-[0.06em] text-ink font-medium mb-8" id="coverDateText">
-          Sabtu, 8 Mei 2027
-        </p>
-
-        <!-- Minimalist Guest Card -->
-        <div class="guest-card-cover w-full max-w-[330px] px-6 py-5 mb-7">
-          <p class="font-serif text-[15px] text-ink mb-2">
-            Kepada Yth. Bapak/Ibu/Saudara/i:
-          </p>
-          <p id="coverGuestName" class="font-serif text-[24px] font-semibold text-rosegold-dark leading-snug py-1.5 min-h-[42px]">
-            Tamu Undangan
-          </p>
-          <p class="font-serif text-[15px] text-ink mb-2.5">di Tempat</p>
-          <p class="font-serif italic text-[11.5px] text-ink-muted leading-tight">
-            *Mohon maaf apabila ada kesalahan penulisan nama/gelar
-          </p>
-        </div>
-
-        <button id="openInvitationBtn" type="button" class="btn-rosegold rounded-full px-8 py-3.5 text-[13.5px] font-medium tracking-wide inline-flex items-center gap-2.5 cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
-          <span>Buka Undangan</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============================================================
-       MAIN SCROLLABLE INVITATION APP
-  ============================================================ -->
-  <div class="app-frame">
-
-    <!-- Floating Music Button (Top-Right) -->
-    <button id="musicToggleBtn" type="button" aria-label="Putar atau jeda musik" title="Musik Latar"
-      class="fixed top-4 right-4 z-40 w-10 h-10 rounded-full bg-cream/90 backdrop-blur-md border border-[#C49B90]/70 shadow-md flex items-center justify-center text-rosegold-dark hover:scale-105 active:scale-95 transition-transform">
-      <svg id="musicIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
-      </svg>
-    </button>
-
-    <!-- ============================================================
-         2. HERO SECTION (VERTICAL STACKED ICHA & AUFA, TANPA BINGKAI & LOGO)
-    ============================================================ -->
-    <section id="home" class="relative min-h-[96dvh] flex flex-col items-center justify-center px-6 pt-20 pb-16 text-center overflow-hidden">
-      <!-- Top Blush Watercolor Wash -->
-      <svg class="absolute top-0 left-0 w-full h-[380px] pointer-events-none" viewBox="0 0 460 380" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-        <g filter="url(#watercolor-soft)" opacity="0.86">
-          <ellipse cx="45" cy="40" rx="175" ry="125" fill="#F8CFD4" />
-          <ellipse cx="415" cy="30" rx="165" ry="120" fill="#F2B6BE" />
-          <ellipse cx="230" cy="-20" rx="165" ry="90" fill="#FBE4E7" />
-        </g>
-      </svg>
-      <!-- Bottom Dusty Blue & Sage Wash + White Orchid -->
-      <svg class="absolute bottom-0 left-0 w-full h-[280px] pointer-events-none" viewBox="0 0 460 280" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <g filter="url(#watercolor-soft)" opacity="0.78">
-          <ellipse cx="90" cy="250" rx="175" ry="105" fill="#CFE0EE" />
-          <ellipse cx="380" cy="255" rx="175" ry="95" fill="#D6E6E0" />
-        </g>
-        <use href="#orchid-cluster-left" x="-25" y="55" transform="scale(0.88)" />
-        <g transform="translate(475, 65) scale(-0.85, 0.85)">
-          <use href="#orchid-cluster-left" x="0" y="0" />
-        </g>
-      </svg>
-
-      <div class="relative z-10 w-full flex flex-col items-center">
-        <p class="reveal font-serif uppercase tracking-[0.28em] text-[12px] text-rosegold-dark font-medium mb-8">
-          The Wedding Of
-        </p>
-
-        <!-- Clean Vertical Stacked Names — NO Frame, NO Logo, NO Monogram -->
-        <h2 class="reveal font-script text-rosegold-grad leading-[1.02] select-none mb-7">
-          <span class="block text-[82px] sm:text-[90px]" id="heroBrideNick">Icha</span>
-          <span class="block font-serif italic text-[38px] -my-1.5 text-rosegold/85">&amp;</span>
-          <span class="block text-[82px] sm:text-[90px]" id="heroGroomNick">Aufa</span>
-        </h2>
-
-        <p class="reveal font-serif text-[21px] tracking-[0.06em] text-ink font-medium mb-9" id="heroDateText">
-          Sabtu, 8 Mei 2027
-        </p>
-
-        <!-- Live Countdown Timer -->
-        <div class="reveal grid grid-cols-4 gap-2.5 w-full max-w-[340px] mb-7" aria-label="Hitung mundur hari pernikahan">
-          <div class="wc-card py-3 px-1.5 rounded-2xl">
-            <div id="cdDays" class="font-serif text-[26px] font-semibold text-rosegold-dark leading-none">00</div>
-            <div class="text-[10px] uppercase tracking-wider text-ink-muted mt-1.5">Hari</div>
-          </div>
-          <div class="wc-card py-3 px-1.5 rounded-2xl">
-            <div id="cdHours" class="font-serif text-[26px] font-semibold text-rosegold-dark leading-none">00</div>
-            <div class="text-[10px] uppercase tracking-wider text-ink-muted mt-1.5">Jam</div>
-          </div>
-          <div class="wc-card py-3 px-1.5 rounded-2xl">
-            <div id="cdMinutes" class="font-serif text-[26px] font-semibold text-rosegold-dark leading-none">00</div>
-            <div class="text-[10px] uppercase tracking-wider text-ink-muted mt-1.5">Menit</div>
-          </div>
-          <div class="wc-card py-3 px-1.5 rounded-2xl">
-            <div id="cdSeconds" class="font-serif text-[26px] font-semibold text-rosegold-dark leading-none">00</div>
-            <div class="text-[10px] uppercase tracking-wider text-ink-muted mt-1.5">Detik</div>
-          </div>
-        </div>
-
-        <!-- Save to Calendar Buttons -->
-        <div class="reveal flex flex-wrap justify-center gap-2.5">
-          <button id="saveCalendarBtn" type="button" class="btn-outline-rg rounded-full px-5 py-2.5 text-[12px] font-medium inline-flex items-center gap-2 cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            <span>Simpan Kalender (.ics)</span>
-          </button>
-          <a id="gcalLinkBtn" href="#" target="_blank" rel="noopener" class="btn-outline-rg rounded-full px-5 py-2.5 text-[12px] font-medium inline-flex items-center gap-2">
-            <span>Google Calendar</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         3. BISMILLAH & AYAT SUCI QS. AR-RUM : 21
-    ============================================================ -->
-    <section class="relative px-6 py-12 text-center">
-      <div class="reveal wc-card px-6 py-8">
-        <p class="font-arabic text-[22px] text-rosegold-dark mb-4" dir="rtl">
-          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-        </p>
-
-        <div class="flex items-center justify-center gap-3 mb-5">
-          <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#C49B90]"></span>
-          <svg class="w-4 h-4 text-rosegold-dark/70" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-          </svg>
-          <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#C49B90]"></span>
-        </div>
-
-        <p class="font-arabic text-[23px] leading-[1.9] text-rosegold-dark mb-4" dir="rtl">
-          وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
-        </p>
-
-        <p class="font-serif italic text-[16px] leading-relaxed text-ink mb-3">
-          "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berfikir."
-        </p>
-
-        <p class="text-[11px] uppercase tracking-[0.22em] font-semibold text-rosegold-dark">
-          QS. Ar-Rum : 21
-        </p>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         4. PROFIL MEMPELAI (LAILY SAALA PUTRI & MUHAMMAD INAMUL AUFA)
-    ============================================================ -->
-    <section id="mempelai" class="relative px-6 py-14 text-center overflow-hidden">
-      <svg class="absolute top-12 -right-24 w-72 h-72 pointer-events-none opacity-60" viewBox="0 0 260 260" aria-hidden="true">
-        <g filter="url(#watercolor-soft)">
-          <circle cx="130" cy="130" r="95" fill="#F8CFD4" />
-        </g>
-      </svg>
-
-      <div class="relative z-10">
-        <p class="reveal font-serif text-[21px] font-semibold text-rosegold-dark mb-2">
-          Assalamu'alaikum Wr. Wb.
-        </p>
-        <p class="reveal text-[13px] leading-relaxed text-ink-muted max-w-[360px] mx-auto mb-10">
-          Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta'ala, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
-        </p>
-
-        <!-- Mempelai Wanita: Icha (Laily Saala Putri) -->
-        <div class="reveal wc-card px-6 py-8 mb-4">
-          <div id="bridePhotoContainer" class="hidden w-28 h-28 mx-auto mb-5 rounded-full overflow-hidden border-2 border-white shadow-md"></div>
-
-          <p class="text-[10.5px] uppercase tracking-[0.22em] text-ink-muted mb-1.5">Mempelai Wanita</p>
-          <h3 id="brideFullName" class="font-script text-[44px] leading-tight text-rosegold-grad mb-2">
-            Laily Saala Putri
-          </h3>
-          <p class="font-serif text-[16px] text-ink font-medium leading-relaxed" id="brideParents">
-            Putri dari Bapak Sunaryo &amp; Ibu Mutiah
-          </p>
-          <a id="brideIgLink" href="#" target="_blank" rel="noopener"
-            class="hidden mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-[#C49B90]/60 bg-white/75 text-[11.5px] text-rosegold-dark hover:bg-white transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <rect x="2" y="2" width="20" height="20" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
-            <span id="brideIgHandle"></span>
-          </a>
-        </div>
-
-        <!-- Ampersand Divider -->
-        <div class="reveal my-3 font-serif italic text-[38px] text-rosegold-grad leading-none">&amp;</div>
-
-        <!-- Mempelai Pria: Aufa (Muhammad Inamul Aufa) -->
-        <div class="reveal wc-card px-6 py-8">
-          <div id="groomPhotoContainer" class="hidden w-28 h-28 mx-auto mb-5 rounded-full overflow-hidden border-2 border-white shadow-md"></div>
-
-          <p class="text-[10.5px] uppercase tracking-[0.22em] text-ink-muted mb-1.5">Mempelai Pria</p>
-          <h3 id="groomFullName" class="font-script text-[44px] leading-tight text-rosegold-grad mb-2">
-            Muhammad Inamul Aufa
-          </h3>
-          <p class="font-serif text-[16px] text-ink font-medium leading-relaxed" id="groomParents">
-            Bin Bapak Sudar &amp; Ibu Kustini
-          </p>
-          <a id="groomIgLink" href="#" target="_blank" rel="noopener"
-            class="hidden mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-[#C49B90]/60 bg-white/75 text-[11.5px] text-rosegold-dark hover:bg-white transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <rect x="2" y="2" width="20" height="20" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
-            <span id="groomIgHandle"></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         5. RANGKAIAN ACARA (AKAD NIKAH & RESEPSI)
-    ============================================================ -->
-    <section id="acara" class="relative px-6 py-14 text-center overflow-hidden">
-      <svg class="absolute bottom-0 -left-24 w-72 h-72 pointer-events-none opacity-60" viewBox="0 0 260 260" aria-hidden="true">
-        <g filter="url(#watercolor-soft)">
-          <circle cx="130" cy="130" r="95" fill="#CFE0EE" />
-        </g>
-      </svg>
-
-      <div class="relative z-10">
-        <p class="reveal uppercase tracking-[0.22em] text-[10.5px] text-ink-muted mb-1">Save The Date</p>
-        <h2 class="reveal font-script text-[48px] text-rosegold-grad leading-tight mb-8">Rangkaian Acara</h2>
-
-        <!-- Akad Nikah Card -->
-        <div class="reveal wc-card p-6 mb-5">
-          <div class="w-11 h-11 mx-auto mb-3 rounded-full bg-blush/40 border border-[#C49B90]/50 flex items-center justify-center text-rosegold-dark">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-            </svg>
-          </div>
-          <h3 class="font-serif text-[26px] font-semibold text-rosegold-dark mb-3">Akad Nikah</h3>
-
-          <div class="space-y-1.5 text-[13.5px] text-ink mb-5">
-            <p class="font-semibold" id="akadDateText">Sabtu, 8 Mei 2027</p>
-            <p class="text-ink-muted" id="akadTimeText">Pukul 08.00 – 10.00 WIB</p>
-            <div class="w-10 h-[1px] bg-[#C49B90]/60 mx-auto my-2.5"></div>
-            <p class="font-semibold text-[14.5px]" id="akadVenueText">[Nama Masjid / Lokasi Akad]</p>
-            <p class="text-[12.5px] text-ink-muted leading-relaxed px-2" id="akadAddressText">[Alamat Lengkap Lokasi Akad Nikah]</p>
-          </div>
-
-          <div class="flex flex-wrap justify-center gap-2">
-            <a id="akadMapsLink" href="https://maps.google.com/?q=Kediri" target="_blank" rel="noopener"
-              class="btn-rosegold inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[12px] font-medium">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              <span>Buka Google Maps</span>
-            </a>
-            <button type="button" onclick="copyText(INVITATION_CONFIG.akadVenue + ' - ' + INVITATION_CONFIG.akadAddress, 'Alamat Akad Nikah disalin!')"
-              class="btn-outline-rg rounded-full px-4 py-2.5 text-[12px] font-medium cursor-pointer">
-              Salin Alamat
-            </button>
-          </div>
-        </div>
-
-        <!-- Resepsi Card -->
-        <div class="reveal wc-card p-6">
-          <div class="w-11 h-11 mx-auto mb-3 rounded-full bg-skywash/50 border border-[#C49B90]/50 flex items-center justify-center text-rosegold-dark">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-            </svg>
-          </div>
-          <h3 class="font-serif text-[26px] font-semibold text-rosegold-dark mb-3">Resepsi</h3>
-
-          <div class="space-y-1.5 text-[13.5px] text-ink mb-5">
-            <p class="font-semibold" id="resepsiDateText">Sabtu, 8 Mei 2027</p>
-            <p class="text-ink-muted" id="resepsiTimeText">Pukul 11.00 – 14.00 WIB</p>
-            <div class="w-10 h-[1px] bg-[#C49B90]/60 mx-auto my-2.5"></div>
-            <p class="font-semibold text-[14.5px]" id="resepsiVenueText">[Nama Gedung / Kediaman Resepsi]</p>
-            <p class="text-[12.5px] text-ink-muted leading-relaxed px-2" id="resepsiAddressText">[Alamat Lengkap Lokasi Resepsi]</p>
-          </div>
-
-          <div class="flex flex-wrap justify-center gap-2">
-            <a id="resepsiMapsLink" href="https://maps.google.com/?q=Kediri" target="_blank" rel="noopener"
-              class="btn-rosegold inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[12px] font-medium">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              <span>Buka Google Maps</span>
-            </a>
-            <button type="button" onclick="copyText(INVITATION_CONFIG.resepsiVenue + ' - ' + INVITATION_CONFIG.resepsiAddress, 'Alamat Resepsi disalin!')"
-              class="btn-outline-rg rounded-full px-4 py-2.5 text-[12px] font-medium cursor-pointer">
-              Salin Alamat
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         6. AMPLOP DIGITAL / TANDA KASIH
-    ============================================================ -->
-    <section id="gift" class="relative px-6 py-14 text-center">
-      <div class="reveal wc-card px-6 py-8">
-        <p class="uppercase tracking-[0.22em] text-[10.5px] text-ink-muted mb-1">Wedding Gift</p>
-        <h2 class="font-script text-[46px] text-rosegold-grad leading-tight mb-3">Tanda Kasih</h2>
-        <p class="text-[12.5px] leading-relaxed text-ink-muted mb-6">
-          Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun apabila memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui:
-        </p>
-
-        <button id="toggleGiftBtn" type="button" class="btn-rosegold rounded-full px-7 py-2.5 text-[12.5px] font-medium inline-flex items-center gap-2 cursor-pointer mb-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
-          </svg>
-          <span>Tampilkan / Sembunyikan</span>
-        </button>
-
-        <div id="giftContent" class="mt-6 space-y-4 text-left">
-          <div id="bankCardsContainer" class="space-y-4"></div>
-
-          <!-- Physical Gift Card -->
-          <div class="rounded-2xl border border-[#C49B90]/50 bg-cream/90 p-5 shadow-sm">
-            <div class="flex items-center gap-2.5 mb-2">
-              <div class="w-8 h-8 rounded-full bg-sage/70 flex items-center justify-center text-ink">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                </svg>
-              </div>
-              <span class="font-serif text-[19px] font-semibold text-rosegold-dark">Kirim Kado</span>
-            </div>
-            <p id="giftAddressText" class="text-[12.5px] text-ink-muted leading-relaxed mb-3.5"></p>
-            <button type="button" onclick="copyText(INVITATION_CONFIG.giftAddress, 'Alamat pengiriman kado disalin!')"
-              class="btn-outline-rg w-full rounded-xl py-2 text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="9" y="9" width="13" height="13" rx="2" />
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
-              </svg>
-              <span>Salin Alamat</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         7. RSVP & BUKU TAMU (UCAPAN & DOA)
-    ============================================================ -->
-    <section id="rsvp" class="relative px-6 py-14">
-      <div class="text-center mb-7">
-        <p class="reveal uppercase tracking-[0.22em] text-[10.5px] text-ink-muted mb-1">Wishes &amp; Confirmation</p>
-        <h2 class="reveal font-script text-[48px] text-rosegold-grad leading-tight">RSVP &amp; Ucapan</h2>
-        <p class="reveal text-[12.5px] text-ink-muted mt-1">Mohon konfirmasi kehadiran dan berikan doa terbaik untuk kami.</p>
-      </div>
-
-      <!-- Summary Counts -->
-      <div class="reveal grid grid-cols-3 gap-2.5 mb-5 text-center">
-        <div class="rounded-2xl bg-sage/55 border border-[#C49B90]/40 py-2.5 px-2">
-          <div id="countHadir" class="font-serif text-[24px] font-bold text-[#4C7A68] leading-none">0</div>
-          <div class="text-[10.5px] font-medium text-ink-muted mt-1">Hadir</div>
-        </div>
-        <div class="rounded-2xl bg-blush/45 border border-[#C49B90]/40 py-2.5 px-2">
-          <div id="countTidak" class="font-serif text-[24px] font-bold text-[#A35E66] leading-none">0</div>
-          <div class="text-[10.5px] font-medium text-ink-muted mt-1">Tidak Hadir</div>
-        </div>
-        <div class="rounded-2xl bg-skywash/55 border border-[#C49B90]/40 py-2.5 px-2">
-          <div id="countRagu" class="font-serif text-[24px] font-bold text-[#5A7B99] leading-none">0</div>
-          <div class="text-[10.5px] font-medium text-ink-muted mt-1">Masih Ragu</div>
-        </div>
-      </div>
-
-      <!-- Form -->
-      <form id="rsvpForm" class="reveal wc-card p-5 space-y-4 mb-6">
-        <div>
-          <label for="rsvpName" class="block text-[11.5px] font-semibold text-ink mb-1.5">Nama Anda</label>
+    @keyframes sparkleFloat {
+      0% { transform: translate3d(0, 0, 0) scale(0.65); opacity: 0; }
+      25% { opacity:
